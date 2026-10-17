@@ -34,7 +34,7 @@ CASES = [
         "key-below-minimum",
         KEY,
         "check-key",
-        "algorithm_below_minimum",
+        "key_size_below_minimum",
         description="RSA-2048 is below min_bits 3072.",
         **RSA2048,
     ),

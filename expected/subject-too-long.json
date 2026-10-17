@@ -6,7 +6,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "subject_too_long"
+      "code": "subject_length_limit_exceeded"
     }
   ]
 }

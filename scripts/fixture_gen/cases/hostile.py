@@ -121,7 +121,7 @@ CASES = [
         "hostile-san-oversize-list",
         "san.types",
         varied(san=[("dns_name", "admin.example.com")] * 1000),
-        "san_too_many",
+        "san_items_limit_exceeded",
         description=(
             "A SAN list of 1,000 entries. Story 10 may make this an input error at its limit."
         ),

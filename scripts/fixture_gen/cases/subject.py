@@ -15,7 +15,7 @@ CASES = [
     *one(
         "subject-required-missing",
         [("country", "IE")],
-        "subject_attribute_required",
+        "subject_attribute_missing",
         description="The required organization is missing.",
     ),
     *one(
@@ -45,13 +45,13 @@ CASES = [
     *one(
         "subject-too-long",
         [*GOOD, ("common_name", "c" * 25)],
-        "subject_too_long",
+        "subject_length_limit_exceeded",
         description="common_name is one character over max_length 24.",
     ),
     *one(
         "subject-too-many-occurrences",
         [*GOOD, ("organizational_unit", "One"), ("organizational_unit", "Two")],
-        "subject_too_many_occurrences",
+        "subject_occurrence_limit_exceeded",
         description="organizational_unit occurs twice, max_occurs is 1.",
     ),
     *one(

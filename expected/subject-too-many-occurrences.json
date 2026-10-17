@@ -6,7 +6,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "subject_too_many_occurrences"
+      "code": "subject_occurrence_limit_exceeded"
     }
   ]
 }

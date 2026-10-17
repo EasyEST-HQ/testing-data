@@ -68,7 +68,7 @@ CASES = [
     *at(
         "lifecycle-require-unmet",
         "2028-06-01T00:00:00Z",
-        "algorithm_required",
+        "algorithm_requirement_unmet",
         description="ECDSA after the date from which ML-DSA-65 is required.",
     ),
     *at(

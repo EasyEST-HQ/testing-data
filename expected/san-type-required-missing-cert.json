@@ -6,7 +6,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "san_type_required"
+      "code": "san_type_missing"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "subject_attribute_required"
+      "code": "subject_attribute_missing"
     }
   ]
 }

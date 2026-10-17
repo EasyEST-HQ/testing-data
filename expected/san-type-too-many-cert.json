@@ -6,7 +6,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "san_type_too_many"
+      "code": "san_type_limit_exceeded"
     }
   ]
 }

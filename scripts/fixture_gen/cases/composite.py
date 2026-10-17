@@ -42,7 +42,7 @@ CASES = [
         "composite-pure-mldsa-require-composite",
         "check-composite-require",
         varied(key=("ml-dsa", 65), sig="ml-dsa-65"),
-        "algorithm_required",
+        "algorithm_requirement_unmet",
         at=REQUIRED_AT,
         description="Pure ML-DSA-65 where the requirement is mode composite.",
     ),

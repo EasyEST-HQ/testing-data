@@ -21,7 +21,7 @@ CASES = [
         "san-type-required-missing",
         TYPES,
         [("rfc822_name", "a@example.com")],
-        "san_type_required",
+        "san_type_missing",
         description="dns_name is required and absent.",
     ),
     *one(
@@ -35,14 +35,14 @@ CASES = [
         "san-type-too-many",
         TYPES,
         [DNS, ("rfc822_name", "a@example.com"), ("rfc822_name", "b@example.com")],
-        "san_type_too_many",
+        "san_type_limit_exceeded",
         description="rfc822_name occurs twice, max_occurs is 1.",
     ),
     *one(
         "san-too-many",
         TYPES,
         [*dns("a.example.com", "b.example.com", "c.example.com"), ("rfc822_name", "a@example.com")],
-        "san_too_many",
+        "san_items_limit_exceeded",
         description="Four entries, max_total is 3, no single type is over its own limit.",
     ),
     *one(

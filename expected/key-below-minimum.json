@@ -6,7 +6,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "algorithm_below_minimum"
+      "code": "key_size_below_minimum"
     }
   ]
 }

@@ -57,12 +57,14 @@ def test_the_code_list_has_no_duplicates_and_uses_snake_case():
 
 def test_the_codes_of_the_parent_spec_are_in_the_list():
     proposed = {
-        "subject_attribute_required", "subject_attribute_forbidden", "subject_value_not_allowed",
+        "subject_attribute_missing", "subject_attribute_forbidden", "subject_value_not_allowed",
         "subject_pattern_mismatch", "subject_unlisted_attribute", "subject_multi_valued_rdn",
-        "subject_string_type_mismatch", "san_type_required", "san_type_forbidden",
-        "san_name_not_allowed", "san_name_blocked", "san_wildcard_not_allowed", "san_too_many",
+        "subject_string_type_mismatch", "san_type_missing", "san_type_forbidden",
+        "san_name_not_allowed", "san_name_blocked", "san_wildcard_not_allowed",
+        "san_items_limit_exceeded",
         "algorithm_not_allowed", "algorithm_blocked", "signature_algorithm_not_allowed",
-        "hash_not_allowed", "algorithm_prohibited", "algorithm_deprecated", "algorithm_required",
+        "hash_not_allowed", "algorithm_prohibited", "algorithm_deprecated",
+        "algorithm_requirement_unmet",
         "unlisted_extension", "required_extension_missing", "ra_populated_extension_in_csr",
         "binding_reference_critical", "binding_reference_invalid", "validity_too_long",
         "required_eku_missing",

@@ -22,7 +22,7 @@ policy check must give. Any implementation can run the set. The Rust policy core
 ## Making changes
 
 - Setup: `pip install pre-commit && pre-commit install`.
-- Change a case in `scripts/fixture_gen/cases/`, then run `python scripts/gen_fixtures.py sync`. 
+- Change a case in `scripts/fixture_gen/cases/`, then run `python scripts/gen_fixtures.py sync`.
 - The pre-commit hook runs `check`, which fails on a file that differs, is missing, or no case produces.
 - Run every check: `pre-commit run --all-files`.
 - Open an issue and a pull request in this repository for a change.
@@ -52,5 +52,3 @@ policy check must give. Any implementation can run the set. The Rust policy core
 | `names.yaml` | Dictionary names the generator turns into OIDs | manual |
 | `scripts/` | The generator `gen_fixtures.py` and its package `fixture_gen/` | manual |
 | `tests/` | Tests of the generator | manual |
-
-

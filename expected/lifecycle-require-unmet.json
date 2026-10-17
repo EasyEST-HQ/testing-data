@@ -7,7 +7,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "algorithm_required"
+      "code": "algorithm_requirement_unmet"
     }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "description": "Exactly max_ttl_hours.",
+  "input": "certs/cert-validity-720h-ok.pem",
+  "check": "cert.validity",
+  "policy": "check-validity",
+  "result": "pass"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "ecdsa-with-sha256 is the allowed signature algorithm.",
+  "input": "csrs/signature-allowed-ok.pem",
+  "check": "signature.algorithm",
+  "policy": "check-signature",
+  "result": "pass"
+}

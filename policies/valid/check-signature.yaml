@@ -1,0 +1,20 @@
+# Conformance policy for signature algorithm rules.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-signature-v1
+  annotations:
+    easyest.org/title: "Check: signature"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy for signature algorithm rules."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+      - type: ecdsa-with-sha256
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

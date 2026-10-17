@@ -1,0 +1,8 @@
+{
+  "description": "An in_service event does not cover a new request.",
+  "input": "csrs/lifecycle-in-service-csr-ok.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-02-01T00:00:00Z",
+  "result": "pass"
+}

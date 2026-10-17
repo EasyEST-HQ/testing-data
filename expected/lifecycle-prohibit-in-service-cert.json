@@ -1,0 +1,13 @@
+{
+  "description": "A prohibit event applies to a certificate issued long before it.",
+  "input": "certs/lifecycle-prohibit-in-service-cert.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2028-01-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_prohibited"
+    }
+  ]
+}

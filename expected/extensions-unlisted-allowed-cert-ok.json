@@ -1,0 +1,7 @@
+{
+  "description": "certificate_policies is not listed and unlisted is allow.",
+  "input": "certs/extensions-unlisted-allowed-cert-ok.pem",
+  "check": "extensions.unlisted",
+  "policy": "check-extensions-open",
+  "result": "pass"
+}

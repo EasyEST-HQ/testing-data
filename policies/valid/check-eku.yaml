@@ -1,0 +1,20 @@
+# Conformance policy that requires the server authentication EKU.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-eku-v1
+  annotations:
+    easyest.org/title: "Check: EKU"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that requires the server authentication EKU."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    required_eku: [server_auth]
+    extensions:
+      unlisted: allow

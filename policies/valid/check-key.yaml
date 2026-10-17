@@ -1,0 +1,23 @@
+# Conformance policy for key algorithm rules.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-key-v1
+  annotations:
+    easyest.org/title: "Check: key"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy for key algorithm rules."
+spec:
+  algorithms:
+    allowed:
+      - type: rsa
+        min_bits: 3072
+      - type: ecdsa
+        curves: [P-256, P-384]
+    blocked:
+      - type: ed25519
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

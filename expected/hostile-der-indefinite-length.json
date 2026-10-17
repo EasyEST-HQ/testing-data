@@ -1,0 +1,8 @@
+{
+  "description": "BER indefinite length, which DER forbids.",
+  "input": "csrs/hostile-der-indefinite-length.der",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "indefinite_length"
+}

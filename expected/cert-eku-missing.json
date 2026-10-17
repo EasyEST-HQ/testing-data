@@ -1,0 +1,12 @@
+{
+  "description": "No EKU extension.",
+  "input": "certs/cert-eku-missing.pem",
+  "check": "cert.eku",
+  "policy": "check-eku",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "required_eku_missing"
+    }
+  ]
+}

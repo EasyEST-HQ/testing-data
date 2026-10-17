@@ -1,0 +1,13 @@
+{
+  "description": "ECDSA after the date from which ML-DSA-65 is required.",
+  "input": "certs/lifecycle-require-unmet-cert.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2028-06-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_required"
+    }
+  ]
+}

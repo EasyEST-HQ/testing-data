@@ -1,0 +1,8 @@
+{
+  "description": "One second before the deprecation date.",
+  "input": "csrs/lifecycle-deprecate-day-before-ok.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2026-12-31T23:59:59Z",
+  "result": "pass"
+}

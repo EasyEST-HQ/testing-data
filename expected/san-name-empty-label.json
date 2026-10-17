@@ -1,0 +1,12 @@
+{
+  "description": "A name with an empty label.",
+  "input": "csrs/san-name-empty-label.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_name_invalid"
+    }
+  ]
+}

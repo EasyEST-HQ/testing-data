@@ -1,0 +1,7 @@
+{
+  "description": "One second before the third boundary, the second limit applies.",
+  "input": "certs/cert-schedule-before-third-boundary-ok.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "pass"
+}

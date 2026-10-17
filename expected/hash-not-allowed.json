@@ -1,0 +1,12 @@
+{
+  "description": "SHA-384 is not the allowed hash.",
+  "input": "csrs/hash-not-allowed.pem",
+  "check": "hash.algorithm",
+  "policy": "check-hash-allowed",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "hash_not_allowed"
+    }
+  ]
+}

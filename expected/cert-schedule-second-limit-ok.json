@@ -1,0 +1,7 @@
+{
+  "description": "Issued on the boundary, at the new limit.",
+  "input": "certs/cert-schedule-second-limit-ok.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "pass"
+}

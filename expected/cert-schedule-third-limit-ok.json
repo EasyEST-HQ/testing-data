@@ -1,0 +1,7 @@
+{
+  "description": "Issued on the third boundary, at the third limit.",
+  "input": "certs/cert-schedule-third-limit-ok.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "pass"
+}

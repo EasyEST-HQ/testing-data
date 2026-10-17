@@ -1,0 +1,25 @@
+# Conformance policy where an empty subject is valid: SAN required, no attribute.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-empty-subject-v1
+  annotations:
+    easyest.org/title: "Check: empty subject"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy where an empty subject is valid: SAN required, no attribute."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    attributes:
+      common_name:
+        presence: optional
+  san:
+    types:
+      dns_name:
+        presence: required
+  constraints:
+    extensions:
+      unlisted: allow

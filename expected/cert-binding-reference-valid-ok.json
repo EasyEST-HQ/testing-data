@@ -1,0 +1,7 @@
+{
+  "description": "Present once, a lowercase UUID in a UTF8String, not critical.",
+  "input": "certs/cert-binding-reference-valid-ok.pem",
+  "check": "cert.binding_reference",
+  "policy": "check-binding",
+  "result": "pass"
+}

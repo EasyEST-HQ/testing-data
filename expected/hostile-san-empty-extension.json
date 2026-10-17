@@ -1,0 +1,12 @@
+{
+  "description": "A SAN extension with no entries.",
+  "input": "csrs/hostile-san-empty-extension.pem",
+  "check": "san.types",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_empty"
+    }
+  ]
+}

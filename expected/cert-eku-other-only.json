@@ -1,0 +1,12 @@
+{
+  "description": "An EKU extension without the required purpose.",
+  "input": "certs/cert-eku-other-only.pem",
+  "check": "cert.eku",
+  "policy": "check-eku",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "required_eku_missing"
+    }
+  ]
+}

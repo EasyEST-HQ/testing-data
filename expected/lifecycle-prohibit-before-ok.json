@@ -1,0 +1,8 @@
+{
+  "description": "One second before the prohibition date.",
+  "input": "csrs/lifecycle-prohibit-before-ok.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-05-31T23:59:59Z",
+  "result": "pass"
+}

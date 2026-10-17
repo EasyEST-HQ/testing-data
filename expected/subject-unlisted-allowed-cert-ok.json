@@ -1,0 +1,7 @@
+{
+  "description": "title has no rule and unlisted_attributes is allow.",
+  "input": "certs/subject-unlisted-allowed-cert-ok.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject-open",
+  "result": "pass"
+}

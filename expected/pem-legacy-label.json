@@ -1,0 +1,8 @@
+{
+  "description": "The legacy label NEW CERTIFICATE REQUEST, which is not accepted.",
+  "input": "csrs/pem-legacy-label.pem",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "legacy_label"
+}

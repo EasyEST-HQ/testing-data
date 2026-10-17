@@ -1,0 +1,12 @@
+{
+  "description": "Two attributes in one RDN.",
+  "input": "csrs/hostile-subject-multi-valued-rdn.pem",
+  "check": "subject.attributes",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_multi_valued_rdn"
+    }
+  ]
+}

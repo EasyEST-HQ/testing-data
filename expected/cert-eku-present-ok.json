@@ -1,0 +1,7 @@
+{
+  "description": "The required EKU is present.",
+  "input": "certs/cert-eku-present-ok.pem",
+  "check": "cert.eku",
+  "policy": "check-eku",
+  "result": "pass"
+}

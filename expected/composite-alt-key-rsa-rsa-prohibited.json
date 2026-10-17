@@ -1,0 +1,13 @@
+{
+  "description": "Primary RSA with an RSA alternative key does not pass a prohibition of rsa.",
+  "input": "certs/composite-alt-key-rsa-rsa-prohibited.pem",
+  "check": "composite.keys",
+  "policy": "check-alternative-key",
+  "at": "2031-06-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_prohibited"
+    }
+  ]
+}

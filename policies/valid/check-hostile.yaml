@@ -1,0 +1,29 @@
+# Conformance policy for hostile and boundary inputs.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-hostile-v1
+  annotations:
+    easyest.org/title: "Check: hostile inputs"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy for hostile and boundary inputs."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+    attributes:
+      country:
+        presence: optional
+  san:
+    unlisted_types: reject
+    max_total: 10
+    types:
+      dns_name:
+        presence: optional
+        allowed: ["admin.example.com"]
+  constraints:
+    extensions:
+      unlisted: allow

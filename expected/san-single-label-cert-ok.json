@@ -1,0 +1,7 @@
+{
+  "description": "One label under a single label wildcard pattern.",
+  "input": "certs/san-single-label-cert-ok.pem",
+  "check": "san.names",
+  "policy": "check-san-wildcard",
+  "result": "pass"
+}

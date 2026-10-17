@@ -1,0 +1,20 @@
+# Conformance policy that requires the policy binding reference.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-binding-v1
+  annotations:
+    easyest.org/title: "Check: binding reference"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that requires the policy binding reference."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: reject
+    required_extensions: [policy_binding_reference]

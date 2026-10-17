@@ -1,0 +1,7 @@
+{
+  "description": "A CSR with no extension request is valid; extension checks see an empty list.",
+  "input": "csrs/csr-no-extension-request-ok.pem",
+  "check": "extensions.required",
+  "policy": "check-hostile",
+  "result": "pass"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "A trailing dot is removed.",
+  "input": "certs/san-name-trailing-dot-cert-ok.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "pass"
+}

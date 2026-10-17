@@ -1,0 +1,7 @@
+{
+  "description": "DNS comparison is case insensitive.",
+  "input": "csrs/san-name-uppercase-ok.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "pass"
+}

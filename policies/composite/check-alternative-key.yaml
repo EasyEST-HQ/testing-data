@@ -1,0 +1,25 @@
+# Conformance policy: rsa is prohibited from 2030, ML-DSA is allowed.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-alternative-key-v1
+  annotations:
+    easyest.org/title: "Check: alternative key"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy: rsa is prohibited from 2030, ML-DSA is allowed."
+spec:
+  algorithms:
+    allowed:
+      - type: rsa
+        min_bits: 2048
+      - type: ml-dsa
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow
+  algorithm_lifecycle:
+    events:
+      - algorithm: rsa
+        action: prohibit
+        date: "2030-01-01"

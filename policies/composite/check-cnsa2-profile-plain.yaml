@@ -1,0 +1,22 @@
+# Conformance policy over the CNSA 2.0 web profile that names no composite.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-cnsa2-profile-plain-v1
+  annotations:
+    easyest.org/title: "Check: CNSA 2.0 profile, plain"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy over the CNSA 2.0 web profile that names no composite."
+spec:
+  profiles: [nsa-cnsa2-web-and-cloud-1.0]
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-384]
+      - type: ml-dsa
+        levels: [87]
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

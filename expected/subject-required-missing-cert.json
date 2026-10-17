@@ -1,0 +1,12 @@
+{
+  "description": "The required organization is missing.",
+  "input": "certs/subject-required-missing-cert.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_attribute_required"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# TEST ONLY. Composite algorithms in the unregistered placeholder arc 1.3.6.1.4.1.999979.
+# They are not standards and must never appear under schema/dictionary/. The production
+# dictionary gets composite entries when the IETF LAMPS specification is an RFC (issue 30).
+- name: test-mldsa65-ecdsa-p256
+  oid: "1.3.6.1.4.1.999979.2.1"
+  kind: composite_algorithm
+  components: [ml-dsa-65, ecdsa-p256]
+  hash: sha512
+  defined_in:
+    - "Test only: placeholder arc 1.3.6.1.4.1.999979, not a standard"
+  status: non_standard
+  summary: "Test only composite of ML-DSA-65 and ECDSA P-256 with SHA-512."
+
+- name: test-mldsa65-rsa3072
+  oid: "1.3.6.1.4.1.999979.2.2"
+  kind: composite_algorithm
+  components: [ml-dsa-65, rsa-3072]
+  hash: sha512
+  defined_in:
+    - "Test only: placeholder arc 1.3.6.1.4.1.999979, not a standard"
+  status: non_standard
+  summary: "Test only composite of ML-DSA-65 and RSA 3072 with SHA-512."

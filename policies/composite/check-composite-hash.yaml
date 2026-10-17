@@ -1,0 +1,20 @@
+# Conformance policy: SHA-1 is blocked, one composite stating SHA-512 is allowed.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-composite-hash-v1
+  annotations:
+    easyest.org/title: "Check: composite, hash"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy: SHA-1 is blocked, one composite stating SHA-512 is allowed."
+spec:
+  algorithms:
+    allowed:
+      - type: "1.3.6.1.4.1.999979.2.2"
+    blocked:
+      - type: sha1
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

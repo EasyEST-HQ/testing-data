@@ -1,0 +1,8 @@
+{
+  "description": "Two PEM blocks in one input.",
+  "input": "csrs/pem-two-blocks.pem",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "multiple_blocks"
+}

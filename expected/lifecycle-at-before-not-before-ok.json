@@ -1,0 +1,7 @@
+{
+  "description": "Evaluated before notBefore, which is allowed: the date is not yet reached.",
+  "input": "certs/lifecycle-at-before-not-before-ok.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "result": "pass"
+}

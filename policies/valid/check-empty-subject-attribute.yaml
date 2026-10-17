@@ -1,0 +1,25 @@
+# Conformance policy where an empty subject is not valid: an attribute is required.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-empty-subject-attribute-v1
+  annotations:
+    easyest.org/title: "Check: empty subject, attribute required"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy where an empty subject is not valid: an attribute is required."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    attributes:
+      organization:
+        presence: required
+  san:
+    types:
+      dns_name:
+        presence: required
+  constraints:
+    extensions:
+      unlisted: allow

@@ -1,0 +1,8 @@
+{
+  "description": "DER nested 70 levels deep.",
+  "input": "csrs/hostile-der-deeply-nested.der",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "too_deep"
+}

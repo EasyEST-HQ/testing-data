@@ -1,0 +1,8 @@
+{
+  "description": "A complete CSR followed by extra bytes.",
+  "input": "csrs/hostile-der-trailing-bytes.der",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "trailing_bytes"
+}

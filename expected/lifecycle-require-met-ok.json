@@ -1,0 +1,8 @@
+{
+  "description": "ML-DSA-65 after the requirement date.",
+  "input": "csrs/lifecycle-require-met-ok.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2028-06-01T00:00:00Z",
+  "result": "pass"
+}

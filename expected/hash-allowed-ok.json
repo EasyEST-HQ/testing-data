@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 is the allowed hash.",
+  "input": "csrs/hash-allowed-ok.pem",
+  "check": "hash.algorithm",
+  "policy": "check-hash-allowed",
+  "result": "pass"
+}

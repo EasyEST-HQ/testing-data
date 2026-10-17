@@ -1,0 +1,12 @@
+{
+  "description": "Issued before the first boundary, one hour over.",
+  "input": "certs/cert-schedule-first-limit-over.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "validity_too_long"
+    }
+  ]
+}

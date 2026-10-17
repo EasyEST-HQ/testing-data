@@ -1,0 +1,12 @@
+{
+  "description": "An A-label that does not convert.",
+  "input": "certs/san-name-idn-invalid-cert.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_name_invalid"
+    }
+  ]
+}

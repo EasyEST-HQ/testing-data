@@ -1,0 +1,8 @@
+{
+  "description": "The ecdsa-p521 event does not cover P-256.",
+  "input": "certs/lifecycle-member-event-other-member-cert-ok.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-02-01T00:00:00Z",
+  "result": "pass"
+}

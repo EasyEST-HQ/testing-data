@@ -1,0 +1,13 @@
+{
+  "description": "Evaluated at notBefore, after the deprecation date.",
+  "input": "certs/lifecycle-at-equals-not-before.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-03-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_deprecated"
+    }
+  ]
+}

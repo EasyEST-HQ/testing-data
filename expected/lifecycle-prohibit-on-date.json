@@ -1,0 +1,13 @@
+{
+  "description": "Evaluated on the prohibition date.",
+  "input": "csrs/lifecycle-prohibit-on-date.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-06-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_prohibited"
+    }
+  ]
+}

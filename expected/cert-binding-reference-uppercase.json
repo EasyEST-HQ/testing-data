@@ -1,0 +1,12 @@
+{
+  "description": "The UUID is upper case.",
+  "input": "certs/cert-binding-reference-uppercase.pem",
+  "check": "cert.binding_reference",
+  "policy": "check-binding",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "binding_reference_invalid"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "An ECDSA key with no curve parameters.",
+  "input": "csrs/key-parameters-absent.pem",
+  "check": "key.algorithm",
+  "policy": "check-key",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_parameters_invalid"
+    }
+  ]
+}

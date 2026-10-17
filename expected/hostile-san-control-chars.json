@@ -1,0 +1,12 @@
+{
+  "description": "A control character in a SAN name.",
+  "input": "csrs/hostile-san-control-chars.pem",
+  "check": "san.names",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_name_invalid"
+    }
+  ]
+}

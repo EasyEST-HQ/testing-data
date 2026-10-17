@@ -1,0 +1,12 @@
+{
+  "description": "ecdsa-with-sha384 is not the allowed signature algorithm.",
+  "input": "csrs/signature-not-allowed.pem",
+  "check": "signature.algorithm",
+  "policy": "check-signature",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "signature_algorithm_not_allowed"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "certificate_policies is not listed and unlisted is reject.",
+  "input": "certs/extensions-unlisted-cert.pem",
+  "check": "extensions.unlisted",
+  "policy": "check-extensions",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "unlisted_extension"
+    }
+  ]
+}

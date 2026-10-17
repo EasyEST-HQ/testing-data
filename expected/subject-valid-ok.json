@@ -1,0 +1,7 @@
+{
+  "description": "Required attributes present with allowed values.",
+  "input": "csrs/subject-valid-ok.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Pure ML-DSA-65 where the requirement is mode composite.",
+  "input": "certs/composite-pure-mldsa-require-composite.pem",
+  "check": "composite.keys",
+  "policy": "check-composite-require",
+  "at": "2028-06-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_required"
+    }
+  ]
+}

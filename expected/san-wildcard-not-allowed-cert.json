@@ -1,0 +1,12 @@
+{
+  "description": "A wildcard name under wildcard none.",
+  "input": "certs/san-wildcard-not-allowed-cert.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_wildcard_not_allowed"
+    }
+  ]
+}

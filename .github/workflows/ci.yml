@@ -1,0 +1,36 @@
+name: CI
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+# Default-deny: the job only reads. packages: read pulls the private CI image.
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Never cancel a run on main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  hooks:
+    name: Hooks
+    runs-on: [self-hosted, Linux, ARM64]
+    timeout-minutes: 15
+    container: ghcr.io/easyest-foundation/rust-action-image@sha256:6dd7df5ab0ec8716234ad7e551b27add303e9076d4c2ada1d9f97166519d9828  # yamllint disable-line rule:line-length
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          clean: safe
+          persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      # One pre-commit run covers the generator check, its tests and every lint.
+      - name: Run pre-commit over the whole tree
+        run: pre-commit run --all-files

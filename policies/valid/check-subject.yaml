@@ -1,0 +1,42 @@
+# Conformance policy for subject attribute rules: one rule per case.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-subject-v1
+  annotations:
+    easyest.org/title: "Check: subject"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy for subject attribute rules: one rule per case."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: reject
+    attributes:
+      common_name:
+        presence: optional
+        max_occurs: 1
+        max_length: 24
+      organization:
+        presence: required
+        value_pattern: "^[A-Za-z0-9 .,-]{2,32}$"
+      country:
+        presence: required
+        allowed_values: ["IE", "DE"]
+      organizational_unit:
+        presence: optional
+        max_occurs: 1
+        blocked_values: ["Test"]
+      locality:
+        presence: optional
+        allowed_values: ["Dublin", "Zürich"]
+      domain_component:
+        presence: optional
+        allowed_values: ["example"]
+      email_address:
+        presence: forbidden
+  constraints:
+    extensions:
+      unlisted: allow

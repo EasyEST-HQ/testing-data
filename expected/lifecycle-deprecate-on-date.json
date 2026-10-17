@@ -1,0 +1,13 @@
+{
+  "description": "Evaluated on the deprecation date: in force.",
+  "input": "csrs/lifecycle-deprecate-on-date.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-01-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_deprecated"
+    }
+  ]
+}

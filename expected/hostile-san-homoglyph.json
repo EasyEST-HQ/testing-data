@@ -1,0 +1,12 @@
+{
+  "description": "A Cyrillic a, as an A-label, against an allowlist of admin.example.com.",
+  "input": "csrs/hostile-san-homoglyph.pem",
+  "check": "san.names",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_name_not_allowed"
+    }
+  ]
+}

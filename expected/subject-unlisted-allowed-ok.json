@@ -1,0 +1,7 @@
+{
+  "description": "title has no rule and unlisted_attributes is allow.",
+  "input": "csrs/subject-unlisted-allowed-ok.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject-open",
+  "result": "pass"
+}

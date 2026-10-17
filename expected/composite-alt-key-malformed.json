@@ -1,0 +1,16 @@
+{
+  "description": "Malformed alternative key extensions: a violation, and the rule 4 exemption is lost.",
+  "input": "certs/composite-alt-key-malformed.pem",
+  "check": "composite.keys",
+  "policy": "check-alternative-key",
+  "at": "2031-06-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_prohibited"
+    },
+    {
+      "code": "alternative_key_invalid"
+    }
+  ]
+}

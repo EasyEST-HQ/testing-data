@@ -1,0 +1,7 @@
+{
+  "description": "SHA-1 is blocked; the composite entry states SHA-512, so it passes.",
+  "input": "certs/composite-hash-sha1-blocked-sha512-ok.pem",
+  "check": "composite.keys",
+  "policy": "check-composite-hash",
+  "result": "pass"
+}

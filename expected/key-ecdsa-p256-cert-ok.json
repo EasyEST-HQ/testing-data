@@ -1,0 +1,7 @@
+{
+  "description": "ECDSA on P-256 is allowed.",
+  "input": "certs/key-ecdsa-p256-cert-ok.pem",
+  "check": "key.algorithm",
+  "policy": "check-key",
+  "result": "pass"
+}

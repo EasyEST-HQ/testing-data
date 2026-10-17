@@ -1,0 +1,43 @@
+# Conformance policy: one event of each action, plus family, member and in_service events.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-lifecycle-v1
+  annotations:
+    easyest.org/title: "Check: lifecycle"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy: one event of each action, plus family, member and in_service events."
+spec:
+  algorithms:
+    allowed:
+      - type: rsa
+        min_bits: 2048
+      - type: ecdsa
+        curves: [P-256, P-384, P-521]
+      - type: ed25519
+      - type: ml-dsa
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow
+  algorithm_lifecycle:
+    events:
+      - algorithm: rsa
+        action: deprecate
+        date: "2027-01-01"
+      - algorithm: ed25519
+        action: prohibit
+        date: "2027-06-01"
+      - algorithm: ecdsa-p521
+        action: deprecate
+        date: "2027-01-01"
+      - algorithm: ecdsa-p384
+        action: deprecate
+        date: "2027-01-01"
+        applies_to: in_service
+      - algorithm: ml-dsa-65
+        action: require
+        date: "2028-01-01"
+        parameters:
+          mode: pure

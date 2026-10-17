@@ -1,0 +1,12 @@
+{
+  "description": "title has no rule and unlisted_attributes is reject.",
+  "input": "certs/subject-unlisted-attribute-cert.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_unlisted_attribute"
+    }
+  ]
+}

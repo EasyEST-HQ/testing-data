@@ -1,0 +1,8 @@
+{
+  "description": "A CERTIFICATE REQUEST block where a certificate is expected.",
+  "input": "certs/pem-csr-as-cert.pem",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "wrong_label"
+}

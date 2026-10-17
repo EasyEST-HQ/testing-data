@@ -1,0 +1,21 @@
+# Conformance policy that blocks one hash.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-hash-v1
+  annotations:
+    easyest.org/title: "Check: hash, blocked"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that blocks one hash."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+    blocked:
+      - type: sha1
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

@@ -1,0 +1,21 @@
+# Conformance policy that rejects unlisted extensions and requires key usage.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-extensions-v1
+  annotations:
+    easyest.org/title: "Check: extensions"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that rejects unlisted extensions and requires key usage."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: reject
+      allowed: [key_usage, subject_key_identifier]
+    required_extensions: [key_usage]

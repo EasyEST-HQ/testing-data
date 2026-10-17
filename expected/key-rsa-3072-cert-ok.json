@@ -1,0 +1,7 @@
+{
+  "description": "RSA at the minimum of 3072 bits.",
+  "input": "certs/key-rsa-3072-cert-ok.pem",
+  "check": "key.algorithm",
+  "policy": "check-key",
+  "result": "pass"
+}

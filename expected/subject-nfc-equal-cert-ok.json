@@ -1,0 +1,7 @@
+{
+  "description": "A decomposed value equals the allowed value after NFC normalisation.",
+  "input": "certs/subject-nfc-equal-cert-ok.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "pass"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "One second before the boundary, the old limit still applies.",
+  "input": "certs/cert-schedule-day-before-boundary-ok.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "pass"
+}

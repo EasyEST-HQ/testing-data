@@ -1,0 +1,7 @@
+{
+  "description": "Exactly one block with the right label.",
+  "input": "csrs/pem-one-block-ok.pem",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "pass"
+}

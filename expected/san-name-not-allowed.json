@@ -1,0 +1,12 @@
+{
+  "description": "The name matches no allowed pattern.",
+  "input": "csrs/san-name-not-allowed.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_name_not_allowed"
+    }
+  ]
+}

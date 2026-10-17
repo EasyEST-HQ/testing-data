@@ -1,0 +1,8 @@
+{
+  "description": "Primary RSA with an ML-DSA alternative key passes a prohibition of rsa.",
+  "input": "certs/composite-alt-key-mldsa-rsa-prohibited-ok.pem",
+  "check": "composite.keys",
+  "policy": "check-alternative-key",
+  "at": "2031-06-01T00:00:00Z",
+  "result": "pass"
+}

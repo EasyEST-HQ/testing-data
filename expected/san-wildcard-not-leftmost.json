@@ -1,0 +1,12 @@
+{
+  "description": "A * that is not the whole leftmost label.",
+  "input": "csrs/san-wildcard-not-leftmost.pem",
+  "check": "san.names",
+  "policy": "check-san-wildcard",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_wildcard_not_allowed"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "description": "A composite key meets a require event in mode composite.",
+  "input": "certs/composite-require-met-ok.pem",
+  "check": "composite.keys",
+  "policy": "check-composite-require",
+  "at": "2028-06-01T00:00:00Z",
+  "result": "pass"
+}

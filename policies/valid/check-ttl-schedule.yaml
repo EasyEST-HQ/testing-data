@@ -1,0 +1,25 @@
+# Conformance policy with a dated validity schedule.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-ttl-schedule-v1
+  annotations:
+    easyest.org/title: "Check: validity schedule"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy with a dated validity schedule."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    max_ttl_schedule:
+      - max_ttl_hours: 9552
+      - issued_on_or_after: "2026-03-15"
+        max_ttl_hours: 4800
+      - issued_on_or_after: "2027-03-15"
+        max_ttl_hours: 2400
+    extensions:
+      unlisted: allow

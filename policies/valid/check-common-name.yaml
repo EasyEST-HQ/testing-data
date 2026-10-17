@@ -1,0 +1,26 @@
+# Conformance policy for the common name rule: it must appear in the SAN.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-common-name-v1
+  annotations:
+    easyest.org/title: "Check: common name"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy for the common name rule: it must appear in the SAN."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    attributes:
+      common_name:
+        presence: optional
+        must_match_san: true
+  san:
+    types:
+      dns_name:
+        presence: optional
+  constraints:
+    extensions:
+      unlisted: allow

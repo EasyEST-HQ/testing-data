@@ -1,0 +1,8 @@
+{
+  "description": "Text after the end of the block.",
+  "input": "csrs/pem-trailing-text.pem",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "trailing_text"
+}

@@ -1,0 +1,13 @@
+{
+  "description": "EU profile: an RSA alternative key does not earn the exemption.",
+  "input": "certs/composite-eu-profile-alt-key-rsa.pem",
+  "check": "composite.keys",
+  "policy": "check-eu-profile-alternative-key",
+  "at": "2032-06-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_prohibited"
+    }
+  ]
+}

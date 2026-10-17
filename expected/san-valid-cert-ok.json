@@ -1,0 +1,7 @@
+{
+  "description": "One allowed DNS name.",
+  "input": "certs/san-valid-cert-ok.pem",
+  "check": "san.types",
+  "policy": "check-san",
+  "result": "pass"
+}

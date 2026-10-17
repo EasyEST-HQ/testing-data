@@ -1,0 +1,7 @@
+{
+  "description": "ECDSA on P-256 is allowed.",
+  "input": "csrs/key-ecdsa-p256-ok.pem",
+  "check": "key.algorithm",
+  "policy": "check-key",
+  "result": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "description": "A composite not named in allowed is rejected, whatever its components.",
+  "input": "certs/composite-not-in-allowed.pem",
+  "check": "composite.keys",
+  "policy": "check-composite-prohibit",
+  "at": "2031-06-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_not_allowed"
+    }
+  ]
+}

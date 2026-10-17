@@ -1,0 +1,22 @@
+# Conformance policy that allows unlisted subject attributes.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-subject-open-v1
+  annotations:
+    easyest.org/title: "Check: subject, open"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that allows unlisted subject attributes."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+    attributes:
+      organization:
+        presence: required
+  constraints:
+    extensions:
+      unlisted: allow

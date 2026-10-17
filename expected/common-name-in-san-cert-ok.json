@@ -1,0 +1,7 @@
+{
+  "description": "The common name appears in the SAN.",
+  "input": "certs/common-name-in-san-cert-ok.pem",
+  "check": "subject.common_name",
+  "policy": "check-common-name",
+  "result": "pass"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "A wildcard name is allowed under single_label.",
+  "input": "csrs/san-wildcard-single-label-ok.pem",
+  "check": "san.names",
+  "policy": "check-san-wildcard",
+  "result": "pass"
+}

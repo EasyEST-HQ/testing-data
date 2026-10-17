@@ -1,0 +1,22 @@
+# Conformance policy over the EU high risk roadmap profile, which prohibits RSA from 2031.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-eu-profile-alternative-key-v1
+  annotations:
+    easyest.org/title: "Check: EU profile, alternative key"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy over the EU high risk roadmap profile, which prohibits RSA from 2031."
+spec:
+  profiles: [eu-pqc-roadmap-high-risk-1.1]
+  algorithms:
+    allowed:
+      - type: rsa
+        min_bits: 3072
+      - type: ml-dsa
+        levels: [65, 87]
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

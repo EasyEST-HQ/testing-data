@@ -1,0 +1,67 @@
+# Hook repositories are pinned to a commit SHA, with the release tag beside it. The revisions
+# match easyest-policy so both repositories are checked the same way.
+default_language_version:
+  python: python3
+
+repos:
+  # Python
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 38bfb07c0c64c304f47eb52090f8288150c77730  # v0.17.1
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+
+  # Secrets
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: 01886c8a910c64595c47f186ca1ffc0b77fa5458  # v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: '\.secrets\.baseline$'
+
+  # YAML
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--strict, '--config-file=.yamllint']
+
+  # GitHub Actions workflows
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # v1.7.12
+    hooks:
+      - id: actionlint
+
+  # Markdown
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: 5b5dddc4fb0f83c3ea1fc5616fa63e115dce83e0  # v0.49.1
+    hooks:
+      - id: markdownlint
+        args: ['--config', '.markdownlint.yaml']
+
+  # Generated JSON, formatted so a change can be reviewed as a diff
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # v6.0.0
+    hooks:
+      - id: pretty-format-json
+        args: [--autofix, --indent, '2', --no-sort-keys, --no-ensure-ascii]
+        files: '^expected/.*\.json$'
+
+  # This repository's own checks
+  - repo: local
+    hooks:
+      - id: gen-fixtures
+        name: check the generated fixtures
+        entry: python scripts/gen_fixtures.py check
+        language: python
+        additional_dependencies: [PyYAML==6.0.3]
+        pass_filenames: false
+        always_run: true
+      - id: pytest
+        name: pytest (generator)
+        entry: pytest -q
+        language: python
+        additional_dependencies: [PyYAML==6.0.3, pytest==9.1.1]
+        pass_filenames: false
+        always_run: true

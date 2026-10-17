@@ -1,0 +1,7 @@
+{
+  "description": "The required extension is present and listed.",
+  "input": "csrs/extensions-valid-ok.pem",
+  "check": "extensions.required",
+  "policy": "check-extensions",
+  "result": "pass"
+}

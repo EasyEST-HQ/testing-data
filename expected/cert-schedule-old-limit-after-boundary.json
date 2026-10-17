@@ -1,0 +1,12 @@
+{
+  "description": "Issued on the boundary with the old limit: too long.",
+  "input": "certs/cert-schedule-old-limit-after-boundary.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "validity_too_long"
+    }
+  ]
+}

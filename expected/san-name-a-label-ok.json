@@ -1,0 +1,7 @@
+{
+  "description": "An A-label matches the pattern after conversion.",
+  "input": "csrs/san-name-a-label-ok.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "pass"
+}

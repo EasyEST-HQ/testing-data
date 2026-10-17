@@ -1,0 +1,8 @@
+{
+  "description": "rsa prohibited from 2030; a listed composite with an RSA component, issued 2031, passes.",
+  "input": "certs/composite-rsa-prohibited-composite-listed-ok.pem",
+  "check": "composite.keys",
+  "policy": "check-composite-prohibit",
+  "at": "2031-06-01T00:00:00Z",
+  "result": "pass"
+}

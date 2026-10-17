@@ -1,0 +1,20 @@
+# Conformance policy with a single maximum validity of 720 hours.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-validity-v1
+  annotations:
+    easyest.org/title: "Check: validity"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy with a single maximum validity of 720 hours."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    max_ttl_hours: 720
+    extensions:
+      unlisted: allow

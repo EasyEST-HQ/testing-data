@@ -1,0 +1,12 @@
+{
+  "description": "The name matches an allowed pattern and a blocked one: blocks win.",
+  "input": "certs/san-name-blocked-cert.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_name_blocked"
+    }
+  ]
+}

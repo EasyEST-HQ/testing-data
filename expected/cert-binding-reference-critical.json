@@ -1,0 +1,12 @@
+{
+  "description": "The binding reference is marked critical.",
+  "input": "certs/cert-binding-reference-critical.pem",
+  "check": "cert.binding_reference",
+  "policy": "check-binding",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "binding_reference_critical"
+    }
+  ]
+}

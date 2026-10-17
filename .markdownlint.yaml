@@ -1,0 +1,9 @@
+# Default markdownlint rules (includes MD041, MD040 and MD032 from the shared pre-commit rules).
+default: true
+
+# Tables and reference lists carry long lines that cannot be wrapped.
+MD013: false
+
+# Tables use single-space padding without column alignment (compact).
+MD060:
+  style: compact

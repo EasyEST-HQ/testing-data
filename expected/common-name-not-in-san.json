@@ -1,0 +1,12 @@
+{
+  "description": "The common name is not in the SAN.",
+  "input": "csrs/common-name-not-in-san.pem",
+  "check": "subject.common_name",
+  "policy": "check-common-name",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_common_name_not_in_san"
+    }
+  ]
+}

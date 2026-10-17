@@ -1,0 +1,57 @@
+"""The provisional violation code set (easyest-policy specs/policy-core-fixtures.md, Expected file).
+
+The names the parent spec proposes, plus provisional additions for rules it gives no code.
+Story 4 reconciles this list with schema/policy/CHANGELOG.md.
+"""
+
+# Proposed by easyest-policy specs/policy-core.md.
+PROPOSED = (
+    "subject_attribute_required",
+    "subject_attribute_forbidden",
+    "subject_value_not_allowed",
+    "subject_pattern_mismatch",
+    "subject_unlisted_attribute",
+    "subject_multi_valued_rdn",
+    "subject_string_type_mismatch",
+    "san_type_required",
+    "san_type_forbidden",
+    "san_name_not_allowed",
+    "san_name_blocked",
+    "san_wildcard_not_allowed",
+    "san_too_many",
+    "algorithm_not_allowed",
+    "algorithm_blocked",
+    "signature_algorithm_not_allowed",
+    "hash_not_allowed",
+    "algorithm_prohibited",
+    "algorithm_deprecated",
+    "algorithm_required",
+    "unlisted_extension",
+    "required_extension_missing",
+    "ra_populated_extension_in_csr",
+    "binding_reference_critical",
+    "binding_reference_invalid",
+    "validity_too_long",
+    "required_eku_missing",
+)
+
+# Provisional additions for rules without a proposed code.
+ADDED = (
+    "subject_value_blocked",
+    "subject_too_long",
+    "subject_too_many_occurrences",
+    "subject_value_invalid_character",
+    "subject_common_name_not_in_san",
+    "subject_empty_not_allowed",
+    "san_type_too_many",
+    "san_unlisted_type",
+    "san_name_invalid",
+    "san_entry_undecodable",
+    "san_empty",
+    "algorithm_below_minimum",
+    "algorithm_curve_not_allowed",
+    "algorithm_parameters_invalid",
+    "alternative_key_invalid",
+)
+
+CODES = PROPOSED + ADDED

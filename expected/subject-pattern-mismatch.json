@@ -1,0 +1,12 @@
+{
+  "description": "organization is shorter than the pattern allows.",
+  "input": "csrs/subject-pattern-mismatch.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_pattern_mismatch"
+    }
+  ]
+}

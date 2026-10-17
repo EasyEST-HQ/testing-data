@@ -1,0 +1,12 @@
+{
+  "description": "A PrintableString that contains a character outside its alphabet.",
+  "input": "csrs/hostile-subject-string-type-mismatch.pem",
+  "check": "subject.attributes",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_string_type_mismatch"
+    }
+  ]
+}

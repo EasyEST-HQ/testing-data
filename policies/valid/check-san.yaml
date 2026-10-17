@@ -1,0 +1,37 @@
+# Conformance policy for SAN type and name rules.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-san-v1
+  annotations:
+    easyest.org/title: "Check: SAN"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy for SAN type and name rules."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+  san:
+    unlisted_types: reject
+    max_total: 3
+    types:
+      dns_name:
+        presence: required
+        max_occurs: 3
+        wildcard: none
+        allowed: ["*.example.com", "example.com"]
+        blocked: ["admin.example.com"]
+      rfc822_name:
+        presence: optional
+        max_occurs: 1
+        allowed: ["*@example.com"]
+      ip_address:
+        presence: forbidden
+      uri:
+        presence: forbidden
+  constraints:
+    extensions:
+      unlisted: allow

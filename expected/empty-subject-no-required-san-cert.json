@@ -1,0 +1,12 @@
+{
+  "description": "Empty subject, but the policy requires no SAN type.",
+  "input": "certs/empty-subject-no-required-san-cert.pem",
+  "check": "subject.common_name",
+  "policy": "check-common-name",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_empty_not_allowed"
+    }
+  ]
+}

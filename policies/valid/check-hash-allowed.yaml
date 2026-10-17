@@ -1,0 +1,20 @@
+# Conformance policy that allows one hash.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-hash-allowed-v1
+  annotations:
+    easyest.org/title: "Check: hash, allowed"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that allows one hash."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256, P-384]
+      - type: sha256
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

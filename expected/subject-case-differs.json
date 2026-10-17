@@ -1,0 +1,12 @@
+{
+  "description": "Values are case sensitive: dublin is not Dublin.",
+  "input": "csrs/subject-case-differs.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_value_not_allowed"
+    }
+  ]
+}

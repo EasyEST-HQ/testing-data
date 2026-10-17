@@ -1,0 +1,7 @@
+{
+  "description": "The same extension in an issued certificate is expected.",
+  "input": "certs/cert-ra-populated-ok.pem",
+  "check": "csr.ra_populated",
+  "policy": "check-binding",
+  "result": "pass"
+}

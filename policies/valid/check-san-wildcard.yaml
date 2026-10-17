@@ -1,0 +1,26 @@
+# Conformance policy for single label wildcards in SAN names.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-san-wildcard-v1
+  annotations:
+    easyest.org/title: "Check: SAN wildcard"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy for single label wildcards in SAN names."
+spec:
+  algorithms:
+    allowed:
+      - type: ecdsa
+        curves: [P-256]
+  subject:
+    unlisted_attributes: allow
+  san:
+    unlisted_types: reject
+    types:
+      dns_name:
+        presence: required
+        wildcard: single_label
+        allowed: ["*.example.com"]
+  constraints:
+    extensions:
+      unlisted: allow

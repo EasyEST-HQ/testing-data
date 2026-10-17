@@ -1,0 +1,7 @@
+{
+  "description": "A CSR without the binding reference; the RA adds it at issuance.",
+  "input": "csrs/csr-ra-absent-ok.pem",
+  "check": "csr.ra_populated",
+  "policy": "check-binding",
+  "result": "pass"
+}

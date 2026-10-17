@@ -1,0 +1,12 @@
+{
+  "description": "Issued on the boundary, one hour over the new limit.",
+  "input": "certs/cert-schedule-second-limit-over.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "validity_too_long"
+    }
+  ]
+}

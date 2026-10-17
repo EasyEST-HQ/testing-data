@@ -1,0 +1,13 @@
+{
+  "description": "An in_service event covers a certificate already issued.",
+  "input": "certs/lifecycle-in-service-cert.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-02-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_deprecated"
+    }
+  ]
+}

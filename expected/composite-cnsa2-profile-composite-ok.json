@@ -1,0 +1,7 @@
+{
+  "description": "CNSA 2.0 profile with the test composite named in allowed.",
+  "input": "certs/composite-cnsa2-profile-composite-ok.pem",
+  "check": "composite.keys",
+  "policy": "check-cnsa2-profile-composite",
+  "result": "pass"
+}

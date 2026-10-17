@@ -1,0 +1,7 @@
+{
+  "description": "One label under a single label wildcard pattern.",
+  "input": "csrs/san-single-label-ok.pem",
+  "check": "san.names",
+  "policy": "check-san-wildcard",
+  "result": "pass"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "rfc822_name occurs twice, max_occurs is 1.",
+  "input": "csrs/san-type-too-many.pem",
+  "check": "san.types",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_type_too_many"
+    }
+  ]
+}

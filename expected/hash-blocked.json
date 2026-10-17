@@ -1,0 +1,12 @@
+{
+  "description": "SHA-1 is a blocked hash.",
+  "input": "csrs/hash-blocked.pem",
+  "check": "hash.algorithm",
+  "policy": "check-hash",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "hash_not_allowed"
+    }
+  ]
+}

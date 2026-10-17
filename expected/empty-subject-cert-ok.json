@@ -1,0 +1,7 @@
+{
+  "description": "Empty subject: no attribute required, a SAN type required, SAN present.",
+  "input": "certs/empty-subject-cert-ok.pem",
+  "check": "subject.common_name",
+  "policy": "check-empty-subject",
+  "result": "pass"
+}

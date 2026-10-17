@@ -1,0 +1,12 @@
+{
+  "description": "The policy requires the binding reference and the certificate has none.",
+  "input": "certs/cert-binding-reference-missing.pem",
+  "check": "cert.binding_reference",
+  "policy": "check-binding",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "required_extension_missing"
+    }
+  ]
+}

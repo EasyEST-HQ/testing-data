@@ -1,0 +1,12 @@
+{
+  "description": "dns_name is required and absent.",
+  "input": "certs/san-type-required-missing-cert.pem",
+  "check": "san.types",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_type_required"
+    }
+  ]
+}

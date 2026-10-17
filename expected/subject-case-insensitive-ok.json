@@ -1,0 +1,7 @@
+{
+  "description": "domain_component is case insensitive in the dictionary.",
+  "input": "csrs/subject-case-insensitive-ok.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "pass"
+}

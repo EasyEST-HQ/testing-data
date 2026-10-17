@@ -1,0 +1,12 @@
+.DS_Store
+
+__pycache__/
+*.pyc
+.venv/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Rust
+target/
+*.cdx.json

@@ -1,0 +1,8 @@
+{
+  "description": "EU profile prohibits RSA from 2031; an ML-DSA alternative key keeps primary RSA valid.",
+  "input": "certs/composite-eu-profile-alt-key-ok.pem",
+  "check": "composite.keys",
+  "policy": "check-eu-profile-alternative-key",
+  "at": "2032-06-01T00:00:00Z",
+  "result": "pass"
+}

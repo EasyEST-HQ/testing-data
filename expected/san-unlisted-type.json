@@ -1,0 +1,12 @@
+{
+  "description": "directory_name has no rule and unlisted_types is reject.",
+  "input": "csrs/san-unlisted-type.pem",
+  "check": "san.types",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_unlisted_type"
+    }
+  ]
+}

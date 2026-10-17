@@ -1,0 +1,12 @@
+{
+  "description": "common_name is one character over max_length 24.",
+  "input": "csrs/subject-too-long.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_too_long"
+    }
+  ]
+}

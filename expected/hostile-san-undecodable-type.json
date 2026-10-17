@@ -1,0 +1,12 @@
+{
+  "description": "A SAN entry whose tag is not a GeneralName choice.",
+  "input": "csrs/hostile-san-undecodable-type.pem",
+  "check": "san.types",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_entry_undecodable"
+    }
+  ]
+}

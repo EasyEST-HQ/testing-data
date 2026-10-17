@@ -1,0 +1,12 @@
+{
+  "description": "ip_address is forbidden and present.",
+  "input": "certs/san-type-forbidden-cert.pem",
+  "check": "san.types",
+  "policy": "check-san",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "san_type_forbidden"
+    }
+  ]
+}

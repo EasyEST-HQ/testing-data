@@ -1,0 +1,13 @@
+{
+  "description": "An event on ecdsa-p521 covers P-521.",
+  "input": "certs/lifecycle-member-event-cert.pem",
+  "check": "lifecycle.events",
+  "policy": "check-lifecycle",
+  "at": "2027-02-01T00:00:00Z",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_deprecated"
+    }
+  ]
+}

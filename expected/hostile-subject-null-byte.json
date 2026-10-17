@@ -1,0 +1,12 @@
+{
+  "description": "A NUL byte inside a subject value.",
+  "input": "csrs/hostile-subject-null-byte.pem",
+  "check": "subject.attributes",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_value_invalid_character"
+    }
+  ]
+}

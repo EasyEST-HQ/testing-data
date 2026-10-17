@@ -1,0 +1,12 @@
+{
+  "description": "Empty subject, but the policy requires an attribute. Reported once.",
+  "input": "csrs/empty-subject-attribute-required.pem",
+  "check": "subject.common_name",
+  "policy": "check-empty-subject-attribute",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_empty_not_allowed"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "A CSR carries the policy binding reference, which only the RA may set.",
+  "input": "csrs/csr-ra-populated.pem",
+  "check": "csr.ra_populated",
+  "policy": "check-binding",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "ra_populated_extension_in_csr"
+    }
+  ]
+}

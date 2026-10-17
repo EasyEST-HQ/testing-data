@@ -1,0 +1,12 @@
+{
+  "description": "An ECDSA key whose parameters are NULL, not a curve.",
+  "input": "csrs/key-parameters-malformed.pem",
+  "check": "key.algorithm",
+  "policy": "check-key",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_parameters_invalid"
+    }
+  ]
+}

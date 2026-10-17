@@ -1,0 +1,12 @@
+{
+  "description": "organizational_unit Test is a blocked value.",
+  "input": "csrs/subject-value-blocked.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_value_blocked"
+    }
+  ]
+}

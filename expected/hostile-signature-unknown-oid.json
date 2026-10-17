@@ -1,0 +1,12 @@
+{
+  "description": "A signature algorithm OID the dictionary does not know.",
+  "input": "csrs/hostile-signature-unknown-oid.pem",
+  "check": "signature.algorithm",
+  "policy": "check-hostile",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "signature_algorithm_not_allowed"
+    }
+  ]
+}

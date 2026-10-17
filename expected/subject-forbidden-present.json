@@ -1,0 +1,12 @@
+{
+  "description": "email_address is forbidden and present.",
+  "input": "csrs/subject-forbidden-present.pem",
+  "check": "subject.attributes",
+  "policy": "check-subject",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "subject_attribute_forbidden"
+    }
+  ]
+}

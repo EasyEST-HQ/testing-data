@@ -1,0 +1,12 @@
+{
+  "description": "Issued on the third boundary, one hour over.",
+  "input": "certs/cert-schedule-third-limit-over.pem",
+  "check": "cert.validity",
+  "policy": "check-ttl-schedule",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "validity_too_long"
+    }
+  ]
+}

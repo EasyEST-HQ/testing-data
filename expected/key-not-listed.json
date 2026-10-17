@@ -1,0 +1,12 @@
+{
+  "description": "ML-DSA-65 is not among the allowed key algorithms.",
+  "input": "csrs/key-not-listed.pem",
+  "check": "key.algorithm",
+  "policy": "check-key",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_not_allowed"
+    }
+  ]
+}

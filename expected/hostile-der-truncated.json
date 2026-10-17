@@ -1,0 +1,8 @@
+{
+  "description": "A CSR cut short.",
+  "input": "csrs/hostile-der-truncated.der",
+  "check": "input",
+  "policy": "check-hostile",
+  "result": "input_error",
+  "reason": "truncated"
+}

@@ -1,0 +1,7 @@
+{
+  "description": "A trailing dot is removed.",
+  "input": "csrs/san-name-trailing-dot-ok.pem",
+  "check": "san.names",
+  "policy": "check-san",
+  "result": "pass"
+}

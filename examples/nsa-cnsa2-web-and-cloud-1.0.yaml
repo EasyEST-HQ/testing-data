@@ -1,0 +1,71 @@
+apiVersion: policy.easyest.org/v1alpha1
+kind: Profile
+metadata:
+  name: nsa-cnsa2-web-and-cloud-1.0
+spec:
+  source:
+    document: >-
+      NSA Cybersecurity Advisory PP-22-1338, Announcing the Commercial National Security Algorithm
+      Suite 2.0, SEP 2022, Ver. 1.0
+    version: "1.0"
+    section_refs:
+      - "Timing"
+      - "Other requirements for NSS"
+      - "General-use quantum-resistant public-key algorithms"
+      - "Algorithms for software- and firmware-signing"
+  state: active
+  effective_from: "2022-09-01"
+  summary: >-
+    Web browsers/servers and cloud services: the advisory says to support and prefer CNSA 2.0 by 2025
+    and to use it exclusively by 2033, which deprecates RSA, DH, ECDH and ECDSA when mandated. "By" a
+    year is read as the first day of that year, and the advisory is dated September 2022 without a day,
+    so the first of September is used. Key establishment moves to ML-KEM-1024 and signatures to ML-
+    DSA-87, the dictionary entries for the Level V parameters of CRYSTALS-Kyber and CRYSTALS-Dilithium.
+    CNSA 1.0 stays required until then, so the profile closes no algorithm list.
+
+  algorithm_lifecycle:
+    events:
+      - algorithm: rsa
+        action: deprecate
+        date: "2025-01-01"
+        applies_to: new
+        replacement: ml-dsa-87
+        reference: "Other requirements for NSS: support and prefer CNSA 2.0 by 2025"
+      - algorithm: rsa
+        action: prohibit
+        date: "2033-01-01"
+        applies_to: both
+        reference: "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"
+      - algorithm: ecdsa
+        action: deprecate
+        date: "2025-01-01"
+        applies_to: new
+        replacement: ml-dsa-87
+        reference: "Other requirements for NSS: support and prefer CNSA 2.0 by 2025"
+      - algorithm: ecdsa
+        action: prohibit
+        date: "2033-01-01"
+        applies_to: both
+        reference: "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"
+      - algorithm: dh
+        action: deprecate
+        date: "2025-01-01"
+        applies_to: new
+        replacement: ml-kem-1024
+        reference: "Other requirements for NSS: support and prefer CNSA 2.0 by 2025"
+      - algorithm: dh
+        action: prohibit
+        date: "2033-01-01"
+        applies_to: both
+        reference: "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"
+      - algorithm: ecdh
+        action: deprecate
+        date: "2025-01-01"
+        applies_to: new
+        replacement: ml-kem-1024
+        reference: "Other requirements for NSS: support and prefer CNSA 2.0 by 2025"
+      - algorithm: ecdh
+        action: prohibit
+        date: "2033-01-01"
+        applies_to: both
+        reference: "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"

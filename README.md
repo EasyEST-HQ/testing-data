@@ -6,7 +6,20 @@ The data is a set of certificate signing requests and certificates, each with th
 policy check must give. Any implementation can run the set. The Rust policy core of
 [easyest-policy](https://github.com/EasyEST-Foundation/easyest-policy) is the first consumer.
 
-## Using the test data
+## Using the data
+
+- DO NOT USE OUTSIDE OF DEV/TEST.
+- USE IN TESTS ONLY.
+- Pin a commit or a tag on main - must not follow a branch.
+- Policies resolve profiles by name, for example `nsa-cnsa2-web-and-cloud-1.0`.
+- Consumer supplies the profiles.
+- The policies name the two test composites by dotted OID.
+- Binding reference use the placeholder arc `1.3.6.1.4.1.999979` until PEN is registered.
+- Registration is a search and replace, followed by `python scripts/gen_fixtures.py sync`.
+- `names.yaml` holds the standard OID of each dictionary name.
+- Consumer checks it against its own dictionary.
+
+## Making changes
 
 - Setup: `pip install pre-commit && pre-commit install`.
 - Change a case in `scripts/fixture_gen/cases/`, then run `python scripts/gen_fixtures.py sync`. 
@@ -15,7 +28,19 @@ policy check must give. Any implementation can run the set. The Rust policy core
 - Open an issue and a pull request in this repository for a change.
 - A change to the expected results is a change to every consumer, so say so in the pull request.
 
+## Contents
+
+- No private keys or secrets.
+- Keys and signatures are synthetic, with correct DER framing, derived from the case name.
+- Validator must never verify a signature.
+- Case name ends in `-ok` if and only if the result is `pass`.
+- Every case has a `result` of `pass`, `fail` or `input_error`, and sorted violation codes.
+- Result codes are provisional until the policy core settles its catalogue.
+- Scope: checks, composite and alternative-key table, hostile inputs and PEM boundary.
+
 ## Layout
+
+`csrs/`, `certs/` and `expected/` are generated - **DO NOT edit them by hand.**
 
 | Path | Content | Written by |
 | --- | --- | --- |
@@ -28,29 +53,4 @@ policy check must give. Any implementation can run the set. The Rust policy core
 | `scripts/` | The generator `gen_fixtures.py` and its package `fixture_gen/` | manual |
 | `tests/` | Tests of the generator | manual |
 
-`csrs/`, `certs/` and `expected/` are generated - **Do not edit them by hand.**
 
-## Contents
-
-- DO NOT USE OUTSIDE OF DEV/TEST.
-- USE IN TESTS ONLY.
-- No private keys or secrets.
-- Keys and signatures are synthetic, with correct DER framing, derived from the case name.
-- Validator must never verify a signature.
-- Case name ends in `-ok` if and only if the result is `pass`.
-- Every case has a `result` of `pass`, `fail` or `input_error`, and sorted violation codes.
-- Result codes are provisional until the policy core settles its catalogue.
-- Scope: checks, composite and alternative-key table, hostile inputs and PEM boundary.
-
-## Using the data
-
-- Pin a commit or a tag on main - must not follow a branch.
-- Policies resolve profiles by name, for example `nsa-cnsa2-web-and-cloud-1.0`.
-- Consumer supplies the profiles.
-- The policies name the two test composites by dotted OID.
-- Binding reference use the placeholder arc `1.3.6.1.4.1.999979` until PEN is registered.
-- Registration is a search and replace, followed by `python scripts/gen_fixtures.py sync`.
-- `names.yaml` holds the standard OID of each dictionary name.
-- Consumer checks it against its own dictionary.
-
-## Making changes

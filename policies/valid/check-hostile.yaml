@@ -21,7 +21,7 @@ spec:
     unlisted_types: reject
     max_total: 10
     types:
-      dns_name:
+      dns-name:
         presence: optional
         allowed: ["admin.example.com"]
   constraints:

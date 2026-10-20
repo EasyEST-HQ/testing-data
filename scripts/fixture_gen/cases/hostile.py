@@ -50,35 +50,35 @@ CASES = [
     violation(
         "hostile-subject-null-byte",
         "subject.attributes",
-        subject(("common_name", BAD)),
+        subject(("common-name", BAD)),
         "subject_value_invalid_character",
         description="A NUL byte inside a subject value.",
     ),
     violation(
         "hostile-subject-control-chars",
         "subject.attributes",
-        subject(("common_name", "a\x1b[31m.example.com")),
+        subject(("common-name", "a\x1b[31m.example.com")),
         "subject_value_invalid_character",
         description="Terminal control characters in a subject value.",
     ),
     violation(
         "hostile-san-control-chars",
         "san.names",
-        varied(san=[("dns_name", "a\x07.example.com")]),
+        varied(san=[("dns-name", "a\x07.example.com")]),
         "san_name_invalid",
         description="A control character in a SAN name.",
     ),
     violation(
         "hostile-san-homoglyph",
         "san.names",
-        varied(san=[("dns_name", HOMOGLYPH)]),
+        varied(san=[("dns-name", HOMOGLYPH)]),
         "san_name_not_allowed",
         description="A Cyrillic a, as an A-label, against an allowlist of admin.example.com.",
     ),
     violation(
         "hostile-subject-multi-valued-rdn",
         "subject.attributes",
-        subject([("organization", "A"), ("organizational_unit", "B")]),
+        subject([("organization", "A"), ("organizational-unit", "B")]),
         "subject_multi_valued_rdn",
         description="Two attributes in one RDN.",
     ),
@@ -120,7 +120,7 @@ CASES = [
     violation(
         "hostile-san-oversize-list",
         "san.types",
-        varied(san=[("dns_name", "admin.example.com")] * 1000),
+        varied(san=[("dns-name", "admin.example.com")] * 1000),
         "san_items_limit_exceeded",
         description=(
             "A SAN list of 1,000 entries. Story 10 may make this an input error at its limit."

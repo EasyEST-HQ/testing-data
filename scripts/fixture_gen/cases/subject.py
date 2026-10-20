@@ -20,9 +20,9 @@ CASES = [
     ),
     *one(
         "subject-forbidden-present",
-        [*GOOD, ("email_address", "a@example.com")],
+        [*GOOD, ("email-address", "a@example.com")],
         "subject_attribute_forbidden",
-        description="email_address is forbidden and present.",
+        description="email-address is forbidden and present.",
     ),
     *one(
         "subject-value-not-allowed",
@@ -32,9 +32,9 @@ CASES = [
     ),
     *one(
         "subject-value-blocked",
-        [*GOOD, ("organizational_unit", "Test")],
+        [*GOOD, ("organizational-unit", "Test")],
         "subject_value_blocked",
-        description="organizational_unit Test is a blocked value.",
+        description="organizational-unit Test is a blocked value.",
     ),
     *one(
         "subject-pattern-mismatch",
@@ -44,15 +44,15 @@ CASES = [
     ),
     *one(
         "subject-too-long",
-        [*GOOD, ("common_name", "c" * 25)],
+        [*GOOD, ("common-name", "c" * 25)],
         "subject_length_limit_exceeded",
-        description="common_name is one character over max_length 24.",
+        description="common-name is one character over max_length 24.",
     ),
     *one(
         "subject-too-many-occurrences",
-        [*GOOD, ("organizational_unit", "One"), ("organizational_unit", "Two")],
+        [*GOOD, ("organizational-unit", "One"), ("organizational-unit", "Two")],
         "subject_occurrence_limit_exceeded",
-        description="organizational_unit occurs twice, max_occurs is 1.",
+        description="organizational-unit occurs twice, max_occurs is 1.",
     ),
     *one(
         "subject-unlisted-attribute",
@@ -85,7 +85,7 @@ CASES = [
     ),
     *one(
         "subject-case-insensitive-ok",
-        [*GOOD, ("domain_component", "EXAMPLE")],
-        description="domain_component is case insensitive in the dictionary.",
+        [*GOOD, ("domain-component", "EXAMPLE")],
+        description="domain-component is case insensitive in the dictionary.",
     ),
 ]

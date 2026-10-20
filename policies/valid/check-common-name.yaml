@@ -14,12 +14,12 @@ spec:
         curves: [P-256]
   subject:
     attributes:
-      common_name:
+      common-name:
         presence: optional
         must_match_san: true
   san:
     types:
-      dns_name:
+      dns-name:
         presence: optional
   constraints:
     extensions:

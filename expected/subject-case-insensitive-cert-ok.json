@@ -1,5 +1,5 @@
 {
-  "description": "domain_component is case insensitive in the dictionary.",
+  "description": "domain-component is case insensitive in the dictionary.",
   "input": "certs/subject-case-insensitive-cert-ok.pem",
   "check": "subject.attributes",
   "policy": "check-subject",

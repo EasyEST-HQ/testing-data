@@ -4,7 +4,7 @@ from .build import both, varied
 
 TYPES = "san.types"
 NAMES = "san.names"
-DNS = ("dns_name", "a.example.com")
+DNS = ("dns-name", "a.example.com")
 
 
 def one(name, check, entries, *codes, policy="check-san", description):
@@ -12,7 +12,7 @@ def one(name, check, entries, *codes, policy="check-san", description):
 
 
 def dns(*names):
-    return [("dns_name", n) for n in names]
+    return [("dns-name", n) for n in names]
 
 
 CASES = [
@@ -20,37 +20,37 @@ CASES = [
     *one(
         "san-type-required-missing",
         TYPES,
-        [("rfc822_name", "a@example.com")],
+        [("rfc822-name", "a@example.com")],
         "san_type_missing",
-        description="dns_name is required and absent.",
+        description="dns-name is required and absent.",
     ),
     *one(
         "san-type-forbidden",
         TYPES,
-        [DNS, ("ip_address", "10.0.0.1")],
+        [DNS, ("ip-address", "10.0.0.1")],
         "san_type_forbidden",
-        description="ip_address is forbidden and present.",
+        description="ip-address is forbidden and present.",
     ),
     *one(
         "san-type-too-many",
         TYPES,
-        [DNS, ("rfc822_name", "a@example.com"), ("rfc822_name", "b@example.com")],
+        [DNS, ("rfc822-name", "a@example.com"), ("rfc822-name", "b@example.com")],
         "san_type_limit_exceeded",
-        description="rfc822_name occurs twice, max_occurs is 1.",
+        description="rfc822-name occurs twice, max_occurs is 1.",
     ),
     *one(
         "san-too-many",
         TYPES,
-        [*dns("a.example.com", "b.example.com", "c.example.com"), ("rfc822_name", "a@example.com")],
+        [*dns("a.example.com", "b.example.com", "c.example.com"), ("rfc822-name", "a@example.com")],
         "san_items_limit_exceeded",
         description="Four entries, max_total is 3, no single type is over its own limit.",
     ),
     *one(
         "san-unlisted-type",
         TYPES,
-        [DNS, ("directory_name", [("common_name", "x")])],
+        [DNS, ("directory-name", [("common-name", "x")])],
         "san_unlisted_type",
-        description="directory_name has no rule and unlisted_types is reject.",
+        description="directory-name has no rule and unlisted_types is reject.",
     ),
     *one(
         "san-name-not-allowed",

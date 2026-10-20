@@ -15,7 +15,7 @@ spec:
   subject:
     unlisted_attributes: reject
     attributes:
-      common_name:
+      common-name:
         presence: optional
         max_occurs: 1
         max_length: 24
@@ -25,17 +25,17 @@ spec:
       country:
         presence: required
         allowed_values: ["IE", "DE"]
-      organizational_unit:
+      organizational-unit:
         presence: optional
         max_occurs: 1
         blocked_values: ["Test"]
       locality:
         presence: optional
         allowed_values: ["Dublin", "Zürich"]
-      domain_component:
+      domain-component:
         presence: optional
         allowed_values: ["example"]
-      email_address:
+      email-address:
         presence: forbidden
   constraints:
     extensions:

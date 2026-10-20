@@ -17,4 +17,4 @@ spec:
   constraints:
     extensions:
       unlisted: allow
-    required_extensions: [key_usage]
+    required_extensions: [key-usage]

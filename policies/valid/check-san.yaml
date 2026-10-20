@@ -18,17 +18,17 @@ spec:
     unlisted_types: reject
     max_total: 3
     types:
-      dns_name:
+      dns-name:
         presence: required
         max_occurs: 3
         wildcard: none
         allowed: ["*.example.com", "example.com"]
         blocked: ["admin.example.com"]
-      rfc822_name:
+      rfc822-name:
         presence: optional
         max_occurs: 1
         allowed: ["*@example.com"]
-      ip_address:
+      ip-address:
         presence: forbidden
       uri:
         presence: forbidden

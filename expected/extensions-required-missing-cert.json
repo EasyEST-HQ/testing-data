@@ -1,5 +1,5 @@
 {
-  "description": "key_usage is required and absent.",
+  "description": "key-usage is required and absent.",
   "input": "certs/extensions-required-missing-cert.pem",
   "check": "extensions.required",
   "policy": "check-extensions",

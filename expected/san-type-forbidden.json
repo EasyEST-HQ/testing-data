@@ -1,5 +1,5 @@
 {
-  "description": "ip_address is forbidden and present.",
+  "description": "ip-address is forbidden and present.",
   "input": "csrs/san-type-forbidden.pem",
   "check": "san.types",
   "policy": "check-san",

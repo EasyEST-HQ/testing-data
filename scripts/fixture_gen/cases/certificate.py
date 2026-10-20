@@ -22,7 +22,7 @@ def ttl(name, policy, issued, hours, *codes, description):
 
 
 def eku(name, names, *codes, description):
-    exts = [("extended_key_usage", False, encode.eku_value(names))] if names else []
+    exts = [("extended-key-usage", False, encode.eku_value(names))] if names else []
     return cert(name, EKU, "check-eku", varied(exts=exts), *codes, description=description)
 
 
@@ -141,11 +141,11 @@ CASES = [
         4800,
         description="One second before the third boundary, the second limit applies.",
     ),
-    eku("cert-eku-present-ok", ["server_auth"], description="The required EKU is present."),
+    eku("cert-eku-present-ok", ["server-auth"], description="The required EKU is present."),
     eku("cert-eku-missing", None, "required_eku_missing", description="No EKU extension."),
     eku(
         "cert-eku-other-only",
-        ["client_auth"],
+        ["client-auth"],
         "required_eku_missing",
         description="An EKU extension without the required purpose.",
     ),

@@ -1,7 +1,7 @@
 {
   "description": "The common name is not in the SAN.",
   "input": "certs/common-name-not-in-san-cert.pem",
-  "check": "subject.common_name",
+  "check": "subject.common-name",
   "policy": "check-common-name",
   "result": "fail",
   "violations": [

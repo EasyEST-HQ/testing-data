@@ -1,5 +1,5 @@
 {
-  "description": "dns_name is required and absent.",
+  "description": "dns-name is required and absent.",
   "input": "csrs/san-type-required-missing.pem",
   "check": "san.types",
   "policy": "check-san",

@@ -17,5 +17,5 @@ spec:
   constraints:
     extensions:
       unlisted: reject
-      allowed: [key_usage, subject_key_identifier]
-    required_extensions: [key_usage]
+      allowed: [key-usage, subject-key-identifier]
+    required_extensions: [key-usage]

@@ -1,7 +1,7 @@
 {
   "description": "Empty subject, but the policy requires no SAN type.",
   "input": "csrs/empty-subject-no-required-san.pem",
-  "check": "subject.common_name",
+  "check": "subject.common-name",
   "policy": "check-common-name",
   "result": "fail",
   "violations": [

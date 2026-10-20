@@ -1,9 +1,9 @@
-"""subject.common_name: must_match_san and the empty subject rule."""
+"""subject.common-name: must_match_san and the empty subject rule."""
 
 from .build import both, varied
 
-CHECK = "subject.common_name"
-DNS = [("dns_name", "a.example.com")]
+CHECK = "subject.common-name"
+DNS = [("dns-name", "a.example.com")]
 
 
 def one(name, subject, *codes, policy="check-common-name", description):
@@ -14,12 +14,12 @@ def one(name, subject, *codes, policy="check-common-name", description):
 CASES = [
     *one(
         "common-name-in-san-ok",
-        [("common_name", "a.example.com")],
+        [("common-name", "a.example.com")],
         description="The common name appears in the SAN.",
     ),
     *one(
         "common-name-not-in-san",
-        [("common_name", "b.example.com")],
+        [("common-name", "b.example.com")],
         "subject_common_name_not_in_san",
         description="The common name is not in the SAN.",
     ),

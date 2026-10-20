@@ -1,5 +1,5 @@
 {
-  "description": "email_address is forbidden and present.",
+  "description": "email-address is forbidden and present.",
   "input": "certs/subject-forbidden-present-cert.pem",
   "check": "subject.attributes",
   "policy": "check-subject",

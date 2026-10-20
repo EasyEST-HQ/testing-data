@@ -15,6 +15,6 @@ spec:
   subject:
     unlisted_attributes: allow
   constraints:
-    required_eku: [server_auth]
+    required_eku: [server-auth]
     extensions:
       unlisted: allow

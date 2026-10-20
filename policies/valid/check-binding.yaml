@@ -17,4 +17,4 @@ spec:
   constraints:
     extensions:
       unlisted: reject
-    required_extensions: [policy_binding_reference]
+    required_extensions: [policy-binding-reference]

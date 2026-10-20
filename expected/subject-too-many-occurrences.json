@@ -1,5 +1,5 @@
 {
-  "description": "organizational_unit occurs twice, max_occurs is 1.",
+  "description": "organizational-unit occurs twice, max_occurs is 1.",
   "input": "csrs/subject-too-many-occurrences.pem",
   "check": "subject.attributes",
   "policy": "check-subject",

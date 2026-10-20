@@ -1,5 +1,5 @@
 {
-  "description": "certificate_policies is not listed and unlisted is reject.",
+  "description": "certificate-policies is not listed and unlisted is reject.",
   "input": "csrs/extensions-unlisted.pem",
   "check": "extensions.unlisted",
   "policy": "check-extensions",

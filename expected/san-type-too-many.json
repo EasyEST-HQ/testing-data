@@ -1,5 +1,5 @@
 {
-  "description": "rfc822_name occurs twice, max_occurs is 1.",
+  "description": "rfc822-name occurs twice, max_occurs is 1.",
   "input": "csrs/san-type-too-many.pem",
   "check": "san.types",
   "policy": "check-san",

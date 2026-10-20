@@ -1,5 +1,5 @@
 {
-  "description": "organizational_unit Test is a blocked value.",
+  "description": "organizational-unit Test is a blocked value.",
   "input": "csrs/subject-value-blocked.pem",
   "check": "subject.attributes",
   "policy": "check-subject",

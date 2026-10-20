@@ -5,8 +5,8 @@ from .build import both, make, varied
 
 UNLISTED, REQUIRED, RA = "extensions.unlisted", "extensions.required", "csr.ra_populated"
 UUID = "123e4567-e89b-12d3-a456-426614174000"
-KEY_USAGE = ("key_usage", False, encode.key_usage_value())
-POLICIES_EXT = ("certificate_policies", False, encode.opaque_extension("certificate-policies"))
+KEY_USAGE = ("key-usage", False, encode.key_usage_value())
+POLICIES_EXT = ("certificate-policies", False, encode.opaque_extension("certificate-policies"))
 
 
 def one(name, check, policy, exts, *codes, description):
@@ -27,7 +27,7 @@ CASES = [
         "check-extensions",
         [],
         "required_extension_missing",
-        description="key_usage is required and absent.",
+        description="key-usage is required and absent.",
     ),
     *one(
         "extensions-unlisted",
@@ -35,14 +35,14 @@ CASES = [
         "check-extensions",
         [KEY_USAGE, POLICIES_EXT],
         "unlisted_extension",
-        description="certificate_policies is not listed and unlisted is reject.",
+        description="certificate-policies is not listed and unlisted is reject.",
     ),
     *one(
         "extensions-unlisted-allowed-ok",
         UNLISTED,
         "check-extensions-open",
         [KEY_USAGE, POLICIES_EXT],
-        description="certificate_policies is not listed and unlisted is allow.",
+        description="certificate-policies is not listed and unlisted is allow.",
     ),
     make(
         "csr-ra-populated",

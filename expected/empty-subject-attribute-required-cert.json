@@ -1,7 +1,7 @@
 {
   "description": "Empty subject, but the policy requires an attribute. Reported once.",
   "input": "certs/empty-subject-attribute-required-cert.pem",
-  "check": "subject.common_name",
+  "check": "subject.common-name",
   "policy": "check-empty-subject-attribute",
   "result": "fail",
   "violations": [

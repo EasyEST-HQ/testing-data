@@ -1,5 +1,5 @@
 {
-  "description": "directory_name has no rule and unlisted_types is reject.",
+  "description": "directory-name has no rule and unlisted_types is reject.",
   "input": "certs/san-unlisted-type-cert.pem",
   "check": "san.types",
   "policy": "check-san",

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from . import der, material
 from .dictionary import BINDING_REFERENCE_OID, oid_of
 
-ISSUER = [("common_name", "EasyEST Test Fixture CA - not for use")]
+ISSUER = [("common-name", "EasyEST Test Fixture CA - not for use")]
 EXTENSION_REQUEST_OID = "1.2.840.113549.1.9.14"
 ALT_KEY_OIDS = ("2.5.29.72", "2.5.29.73", "2.5.29.74")
 STRING_TAGS = {
@@ -19,9 +19,9 @@ STRING_TAGS = {
 }
 DEFAULT_STRING = {
     "country": "printable",
-    "serial_number": "printable",
-    "email_address": "ia5",
-    "domain_component": "ia5",
+    "serial-number": "printable",
+    "email-address": "ia5",
+    "domain-component": "ia5",
 }
 LABELS = {"csr": "CERTIFICATE REQUEST", "cert": "CERTIFICATE"}
 
@@ -65,13 +65,13 @@ def ip_bytes(text):
 
 def general_name(entry):
     kind, value = entry
-    if kind == "ip_address":
+    if kind == "ip-address":
         return der.implicit(7, ip_bytes(value))
-    if kind == "directory_name":
+    if kind == "directory-name":
         return der.context(4, name(value))
-    if kind == "other_name":
+    if kind == "other-name":
         return der.context(0, der.oid(value[0]) + der.context(0, der.utf8(value[1])))
-    tags = {"rfc822_name": 1, "dns_name": 2, "uri": 6, "undecodable": 9}
+    tags = {"rfc822-name": 1, "dns-name": 2, "uri": 6, "undecodable": 9}
     return der.implicit(tags[kind], value.encode("utf-8"))
 
 
@@ -111,7 +111,7 @@ def _alt_extensions(req, label):
 
 
 def all_extensions(req, label):
-    exts = [] if req.san is None else [("subject_alt_name", False, san_value(req.san))]
+    exts = [] if req.san is None else [("subject-alt-name", False, san_value(req.san))]
     exts += req.exts
     exts += _alt_extensions(req, label) if req.alt else []
     return [extension(*ext) for ext in exts]

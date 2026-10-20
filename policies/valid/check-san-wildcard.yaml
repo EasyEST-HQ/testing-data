@@ -17,7 +17,7 @@ spec:
   san:
     unlisted_types: reject
     types:
-      dns_name:
+      dns-name:
         presence: required
         wildcard: single_label
         allowed: ["*.example.com"]

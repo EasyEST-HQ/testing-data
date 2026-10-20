@@ -5,7 +5,7 @@ from dataclasses import replace
 from ..encode import Request
 from ..model import Case
 
-BASE = Request(subject=[("common_name", "a.example.com")])
+BASE = Request(subject=[("common-name", "a.example.com")])
 
 
 def make(name, kind, check, policy, request, codes=(), *, description, at=""):

@@ -13,7 +13,7 @@ policy check must give. Any implementation can run the set. The Rust policy core
 - Pin a commit or a tag on main - must not follow a branch.
 - Policies resolve profiles by name, for example `nsa-cnsa2-web-and-cloud-1.0`.
 - Consumer supplies the profiles.
-- The policies name the two test composites by dotted OID.
+- The policies name the two test composites by their names in `dictionary/composites.yaml`.
 - Binding reference use the placeholder arc `1.3.6.1.4.1.999979` until PEN is registered.
 - Registration is a search and replace, followed by `python scripts/gen_fixtures.py sync`.
 - `names.yaml` holds the standard OID of each dictionary name.

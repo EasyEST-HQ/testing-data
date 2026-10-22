@@ -11,7 +11,7 @@ spec:
   algorithms:
     allowed:
       - type: ml-dsa
-      - type: "1.3.6.1.4.1.999979.2.1"
+      - type: test-mldsa65-ecdsa-p256
   subject:
     unlisted_attributes: allow
   constraints:

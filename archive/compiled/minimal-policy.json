@@ -1,0 +1,35 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "reject"
+  },
+  "policy_id": "minimal-v1",
+  "provenance": {
+    "authored_sha256": "067fb18842baeb9b1d84beef565912f196c1f4d41df6decc68a1caf240313db2",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

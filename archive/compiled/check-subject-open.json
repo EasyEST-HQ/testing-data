@@ -1,0 +1,58 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-subject-open-v1",
+  "provenance": {
+    "authored_sha256": "f042783e971d9cffac84c5dbafdfc405535f79ade3691d52e253e46daac14b19",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "organization",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.10",
+        "presence": "required"
+      }
+    ],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

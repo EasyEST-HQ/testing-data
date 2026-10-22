@@ -1,0 +1,70 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-hostile-v1",
+  "provenance": {
+    "authored_sha256": "1221b2e234c70c92027e8e6ee4c8f6f1610fc22a4c45d19b64b3178ec27033da",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "max_total": 10,
+    "types": [
+      {
+        "allowed": [
+          "admin.example.com"
+        ],
+        "general_name_tag": 2,
+        "label": "dns-name",
+        "max_occurs": 1,
+        "presence": "optional",
+        "wildcard": "none"
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [
+      {
+        "asn1_type": "PrintableString",
+        "case_sensitive": false,
+        "label": "country",
+        "max_length": 2,
+        "max_occurs": 1,
+        "oid": "2.5.4.6",
+        "presence": "optional"
+      }
+    ],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

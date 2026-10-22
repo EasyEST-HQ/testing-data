@@ -1,0 +1,56 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "reject"
+  },
+  "policy_id": "with-profile-v1",
+  "provenance": {
+    "authored_sha256": "fec4f0ea247774faa652e21e24d8c93d593038919cec6dee51472c660e20d2a8",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {
+      "easyest.org/application": "billing",
+      "easyest.org/environment": "production",
+      "easyest.org/org": "example-corp",
+      "easyest.org/ou": "platform.engineering"
+    },
+    "not_after": "2027-01-01T00:00:00Z",
+    "profiles": [
+      "example-program-2026-03-01"
+    ]
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [
+      {
+        "allowed_values": [
+          "Services"
+        ],
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "organizational-unit",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.11",
+        "presence": "optional"
+      }
+    ],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

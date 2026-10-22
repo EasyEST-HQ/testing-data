@@ -1,0 +1,189 @@
+{
+  "algorithm_lifecycle": {
+    "events": [
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "rsa",
+          "oids": [
+            "1.2.840.113549.1.1.1"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2025-01-01",
+        "reference": "Other requirements for NSS: support and prefer CNSA 2.0 by 2025",
+        "replacement": {
+          "name": "ml-dsa-87",
+          "oids": [
+            "2.16.840.1.101.3.4.3.19"
+          ],
+          "parameters": {
+            "level": 87
+          }
+        }
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "rsa",
+          "oids": [
+            "1.2.840.113549.1.1.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2033-01-01",
+        "reference": "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "ecdsa",
+          "oids": [
+            "1.2.840.10045.2.1"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2025-01-01",
+        "reference": "Other requirements for NSS: support and prefer CNSA 2.0 by 2025",
+        "replacement": {
+          "name": "ml-dsa-87",
+          "oids": [
+            "2.16.840.1.101.3.4.3.19"
+          ],
+          "parameters": {
+            "level": 87
+          }
+        }
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ecdsa",
+          "oids": [
+            "1.2.840.10045.2.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2033-01-01",
+        "reference": "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "dh",
+          "oids": [
+            "1.2.840.10046.2.1"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2025-01-01",
+        "reference": "Other requirements for NSS: support and prefer CNSA 2.0 by 2025",
+        "replacement": {
+          "name": "ml-kem-1024",
+          "oids": [
+            "2.16.840.1.101.3.4.4.3"
+          ],
+          "parameters": {
+            "level": 1024
+          }
+        }
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "dh",
+          "oids": [
+            "1.2.840.10046.2.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2033-01-01",
+        "reference": "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "ecdh",
+          "oids": [
+            "1.3.132.1.12"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2025-01-01",
+        "reference": "Other requirements for NSS: support and prefer CNSA 2.0 by 2025",
+        "replacement": {
+          "name": "ml-kem-1024",
+          "oids": [
+            "2.16.840.1.101.3.4.4.3"
+          ],
+          "parameters": {
+            "level": 1024
+          }
+        }
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ecdh",
+          "oids": [
+            "1.3.132.1.12"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2033-01-01",
+        "reference": "Other requirements for NSS: exclusively use CNSA 2.0 by 2033"
+      }
+    ]
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-384",
+            "oid": "1.3.132.0.34"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      },
+      {
+        "name": "ml-dsa",
+        "oids": [
+          "2.16.840.1.101.3.4.3.19"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "reject"
+  },
+  "policy_id": "over-nsa-cnsa2-web-v1",
+  "provenance": {
+    "authored_sha256": "ef1c080ec3d77200f39fc36f1d1ea4f37d7a7462f93335ead3f5229ccd98cd22",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": [
+      "nsa-cnsa2-web-and-cloud-1.0"
+    ]
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

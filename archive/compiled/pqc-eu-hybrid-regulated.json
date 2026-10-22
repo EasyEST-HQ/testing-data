@@ -1,0 +1,390 @@
+{
+  "algorithm_lifecycle": {
+    "events": [
+      {
+        "action": "require",
+        "algorithm": {
+          "name": "ml-dsa",
+          "oids": [
+            "2.16.840.1.101.3.4.3.17",
+            "2.16.840.1.101.3.4.3.18",
+            "2.16.840.1.101.3.4.3.19"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2027-01-01",
+        "parameters": {
+          "mode": "composite"
+        },
+        "reason": "Hybrid only: a standalone post-quantum signature does not satisfy ANSSI in regulated scope",
+        "reference": "ANSSI: post-quantum obligations for qualification from 2027, hybrid mandatory in regulated scope; BSI TR-02102-1 (2026-01) recommends hybrid"
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "rsa-2048",
+          "oids": [
+            "1.2.840.113549.1.1.1"
+          ],
+          "parameters": {
+            "key_bits": 2048
+          }
+        },
+        "applies_to": "new",
+        "date": "2028-01-01",
+        "reason": "Interim: stop new RSA-2048 certificates ahead of the 2030 milestone",
+        "reference": "EU coordinated PQC roadmap (2025): high-risk use cases migrated by end of 2030",
+        "replacement": {
+          "name": "ml-dsa-65",
+          "oids": [
+            "2.16.840.1.101.3.4.3.18"
+          ],
+          "parameters": {
+            "level": 65
+          }
+        }
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "rsa",
+          "oids": [
+            "1.2.840.113549.1.1.1"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2030-12-31",
+        "reason": "No new standalone classical certificates after the high-risk milestone",
+        "reference": "EU coordinated PQC roadmap (2025): high-risk use cases by end of 2030; ANSSI: public buyers procure quantum-safe products only from 2030",
+        "replacement": {
+          "name": "ml-dsa-65",
+          "oids": [
+            "2.16.840.1.101.3.4.3.18"
+          ],
+          "parameters": {
+            "level": 65
+          }
+        }
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "ecdsa",
+          "oids": [
+            "1.2.840.10045.2.1"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2030-12-31",
+        "reason": "As for RSA",
+        "reference": "EU coordinated PQC roadmap (2025); ANSSI",
+        "replacement": {
+          "name": "ml-dsa-65",
+          "oids": [
+            "2.16.840.1.101.3.4.3.18"
+          ],
+          "parameters": {
+            "level": 65
+          }
+        }
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "rsa",
+          "oids": [
+            "1.2.840.113549.1.1.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2035-12-31",
+        "reference": "BSI TR-02102-1 (2026-01): classical signatures until 2035-12-31; EU roadmap: all migrations complete by end of 2035"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ecdsa",
+          "oids": [
+            "1.2.840.10045.2.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2035-12-31",
+        "reference": "BSI TR-02102-1 (2026-01); EU roadmap"
+      }
+    ]
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "min_bits": 3072,
+        "name": "rsa",
+        "oids": [
+          "1.2.840.113549.1.1.1"
+        ]
+      },
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          },
+          {
+            "name": "P-384",
+            "oid": "1.3.132.0.34"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      },
+      {
+        "name": "ml-dsa",
+        "oids": [
+          "2.16.840.1.101.3.4.3.18",
+          "2.16.840.1.101.3.4.3.19"
+        ]
+      }
+    ],
+    "blocked": [
+      {
+        "bits_below": 3072,
+        "name": "rsa",
+        "oids": [
+          "1.2.840.113549.1.1.1"
+        ]
+      },
+      {
+        "name": "ed25519",
+        "oids": [
+          "1.3.101.112"
+        ]
+      }
+    ]
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "max_ttl_hours": 2160,
+    "required_eku": [
+      "1.3.6.1.5.5.7.3.1",
+      "1.3.6.1.5.5.7.3.2"
+    ]
+  },
+  "extensions": {
+    "allowed": [
+      {
+        "label": "subject-key-identifier",
+        "oid": "2.5.29.14"
+      },
+      {
+        "label": "authority-key-identifier",
+        "oid": "2.5.29.35"
+      },
+      {
+        "label": "key-usage",
+        "oid": "2.5.29.15"
+      },
+      {
+        "label": "basic-constraints",
+        "oid": "2.5.29.19"
+      },
+      {
+        "label": "subject-alt-name",
+        "oid": "2.5.29.17"
+      },
+      {
+        "label": "authority-info-access",
+        "oid": "1.3.6.1.5.5.7.1.1"
+      },
+      {
+        "label": "crl-distribution-points",
+        "oid": "2.5.29.31"
+      }
+    ],
+    "required": [
+      {
+        "label": "policy-binding-reference",
+        "oid": null
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "observability": {
+    "inventory": {
+      "alert_on_violation": true,
+      "track_algorithms": true,
+      "track_key_sizes": true,
+      "violation_check_interval": "weekly"
+    }
+  },
+  "policy_id": "pqc-eu-hybrid-regulated-v1",
+  "provenance": {
+    "authored_sha256": "5ce850196ae03a9fbc0ad2c8651f578744bfc6101c37d51c93749ba099dbeb72",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {
+      "easyest.org/environment": "production",
+      "easyest.org/org": "example-eu",
+      "easyest.org/ou": "payments"
+    },
+    "not_after": "2027-01-01T00:00:00Z",
+    "profiles": []
+  },
+  "san": {
+    "max_total": 10,
+    "types": [
+      {
+        "allowed": [
+          "*.example.eu"
+        ],
+        "blocked": [
+          "admin.example.eu"
+        ],
+        "general_name_tag": 2,
+        "label": "dns-name",
+        "max_occurs": 5,
+        "presence": "required",
+        "wildcard": "none"
+      },
+      {
+        "general_name_tag": 7,
+        "label": "ip-address",
+        "max_occurs": 1,
+        "presence": "forbidden",
+        "wildcard": "none"
+      },
+      {
+        "allowed": [
+          "*@example.eu"
+        ],
+        "general_name_tag": 1,
+        "label": "rfc822-name",
+        "max_occurs": 1,
+        "presence": "optional",
+        "wildcard": "none"
+      },
+      {
+        "general_name_tag": 6,
+        "label": "uri",
+        "max_occurs": 1,
+        "presence": "forbidden",
+        "wildcard": "none"
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "common-name",
+        "max_length": 64,
+        "max_occurs": 1,
+        "must_match_san": true,
+        "oid": "2.5.4.3",
+        "presence": "required"
+      },
+      {
+        "allowed_values": [
+          "AT",
+          "BE",
+          "BG",
+          "HR",
+          "CY",
+          "CZ",
+          "DK",
+          "EE",
+          "FI",
+          "FR",
+          "DE",
+          "GR",
+          "HU",
+          "IE",
+          "IT",
+          "LV",
+          "LT",
+          "LU",
+          "MT",
+          "NL",
+          "PL",
+          "PT",
+          "RO",
+          "SK",
+          "SI",
+          "ES",
+          "SE"
+        ],
+        "asn1_type": "PrintableString",
+        "case_sensitive": false,
+        "label": "country",
+        "max_length": 2,
+        "max_occurs": 1,
+        "oid": "2.5.4.6",
+        "presence": "required"
+      },
+      {
+        "asn1_type": "IA5String",
+        "case_sensitive": false,
+        "label": "email-address",
+        "max_length": 255,
+        "max_occurs": 1,
+        "oid": "1.2.840.113549.1.9.1",
+        "presence": "forbidden"
+      },
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "locality",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.7",
+        "presence": "optional"
+      },
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "organization",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.10",
+        "presence": "required",
+        "value_pattern": "^[A-Za-z0-9 .,&'-]{2,64}$"
+      },
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "organization-identifier",
+        "max_occurs": 1,
+        "oid": "2.5.4.97",
+        "presence": "required",
+        "value_pattern": "^((VAT|NTR)[A-Z]{2}-[A-Za-z0-9]{1,30}|LEIXG-[A-Z0-9]{20})$"
+      },
+      {
+        "asn1_type": "DirectoryString",
+        "blocked_values": [
+          "Test",
+          "Dev"
+        ],
+        "case_sensitive": false,
+        "label": "organizational-unit",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.11",
+        "presence": "optional"
+      },
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "state-or-province",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.8",
+        "presence": "optional"
+      }
+    ],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

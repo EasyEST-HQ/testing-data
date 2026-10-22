@@ -1,0 +1,222 @@
+{
+  "algorithm_lifecycle": {
+    "events": [
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "rsa",
+          "oids": [
+            "1.2.840.113549.1.1.1"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2030-01-01",
+        "replacement": {
+          "name": "ml-dsa",
+          "oids": [
+            "2.16.840.1.101.3.4.3.17",
+            "2.16.840.1.101.3.4.3.18",
+            "2.16.840.1.101.3.4.3.19"
+          ]
+        }
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "ecdsa-p256",
+          "oids": [
+            "1.2.840.10045.2.1"
+          ],
+          "parameters": {
+            "curve": "P-256",
+            "curve_oid": "1.2.840.10045.3.1.7"
+          }
+        },
+        "applies_to": "new",
+        "date": "2035-01-01"
+      },
+      {
+        "action": "require",
+        "algorithm": {
+          "name": "ml-dsa",
+          "oids": [
+            "2.16.840.1.101.3.4.3.17",
+            "2.16.840.1.101.3.4.3.18",
+            "2.16.840.1.101.3.4.3.19"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2028-01-01",
+        "parameters": {
+          "mode": "composite"
+        }
+      }
+    ]
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          },
+          {
+            "name": "P-384",
+            "oid": "1.3.132.0.34"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      },
+      {
+        "name": "ed25519",
+        "oids": [
+          "1.3.101.112"
+        ]
+      },
+      {
+        "min_bits": 3072,
+        "name": "rsa",
+        "oids": [
+          "1.2.840.113549.1.1.1"
+        ]
+      },
+      {
+        "name": "ml-dsa",
+        "oids": [
+          "2.16.840.1.101.3.4.3.17",
+          "2.16.840.1.101.3.4.3.18"
+        ]
+      }
+    ],
+    "blocked": [
+      {
+        "bits_below": 2048,
+        "name": "rsa",
+        "oids": [
+          "1.2.840.113549.1.1.1"
+        ]
+      },
+      {
+        "curves": [
+          {
+            "name": "P-192",
+            "oid": "1.2.840.10045.3.1.1"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ]
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "max_ttl_hours": 720,
+    "required_eku": [
+      "1.3.6.1.5.5.7.3.1",
+      "1.3.6.1.5.5.7.3.2"
+    ]
+  },
+  "extensions": {
+    "allowed": [
+      {
+        "label": "subject-key-identifier",
+        "oid": "2.5.29.14"
+      },
+      {
+        "label": "authority-key-identifier",
+        "oid": "2.5.29.35"
+      },
+      {
+        "label": "key-usage",
+        "oid": "2.5.29.15"
+      },
+      {
+        "label": "basic-constraints",
+        "oid": "2.5.29.19"
+      },
+      {
+        "label": "subject-alt-name",
+        "oid": "2.5.29.17"
+      }
+    ],
+    "required": [
+      {
+        "label": "policy-binding-reference",
+        "oid": null
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "observability": {
+    "inventory": {
+      "alert_on_violation": true,
+      "track_algorithms": true,
+      "track_key_sizes": true,
+      "violation_check_interval": "weekly"
+    }
+  },
+  "policy_id": "pqc-ready-v1",
+  "provenance": {
+    "authored_sha256": "16806284878516ac190152c622788fa19f47f2a83abbb8b240bdaed23a6af4b8",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {
+      "easyest.org/environment": "production",
+      "easyest.org/org": "example-corp",
+      "easyest.org/ou": "platform"
+    },
+    "not_after": "2027-01-01T00:00:00Z",
+    "profiles": []
+  },
+  "san": {
+    "types": [
+      {
+        "allowed": [
+          "*.internal.example.com",
+          "api.internal.example.com"
+        ],
+        "general_name_tag": 2,
+        "label": "dns-name",
+        "max_occurs": 5,
+        "presence": "required",
+        "wildcard": "single_label"
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "common-name",
+        "max_length": 64,
+        "max_occurs": 1,
+        "must_match_san": true,
+        "oid": "2.5.4.3",
+        "presence": "required"
+      },
+      {
+        "allowed_values": [
+          "Services",
+          "Infrastructure"
+        ],
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "organizational-unit",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.11",
+        "presence": "optional"
+      }
+    ],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

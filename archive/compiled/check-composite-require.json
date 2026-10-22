@@ -1,0 +1,97 @@
+{
+  "algorithm_lifecycle": {
+    "events": [
+      {
+        "action": "require",
+        "algorithm": {
+          "name": "ml-dsa-65",
+          "oids": [
+            "2.16.840.1.101.3.4.3.18"
+          ],
+          "parameters": {
+            "level": 65
+          }
+        },
+        "applies_to": "new",
+        "date": "2028-01-01",
+        "parameters": {
+          "mode": "composite"
+        },
+        "satisfied_by": [
+          {
+            "components": [
+              "ml-dsa-65",
+              "ecdsa-p256"
+            ],
+            "hash": "sha512",
+            "name": "test-mldsa65-ecdsa-p256",
+            "oids": [
+              "1.3.6.1.4.1.999979.2.1"
+            ]
+          },
+          {
+            "components": [
+              "ml-dsa-65",
+              "rsa-3072"
+            ],
+            "hash": "sha512",
+            "name": "test-mldsa65-rsa3072",
+            "oids": [
+              "1.3.6.1.4.1.999979.2.2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "name": "ml-dsa",
+        "oids": [
+          "2.16.840.1.101.3.4.3.17",
+          "2.16.840.1.101.3.4.3.18",
+          "2.16.840.1.101.3.4.3.19"
+        ]
+      },
+      {
+        "components": [
+          "ml-dsa-65",
+          "ecdsa-p256"
+        ],
+        "hash": "sha512",
+        "name": "test-mldsa65-ecdsa-p256",
+        "oids": [
+          "1.3.6.1.4.1.999979.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-composite-require-v1",
+  "provenance": {
+    "authored_sha256": "0a6cf87f591887c3fb191e6dd913b662b77a7c390e2795d34052c86659a9e1cd",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

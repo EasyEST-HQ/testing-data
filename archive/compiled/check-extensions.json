@@ -1,0 +1,62 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [
+      {
+        "label": "key-usage",
+        "oid": "2.5.29.15"
+      },
+      {
+        "label": "subject-key-identifier",
+        "oid": "2.5.29.14"
+      }
+    ],
+    "required": [
+      {
+        "label": "key-usage",
+        "oid": "2.5.29.15"
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "policy_id": "check-extensions-v1",
+  "provenance": {
+    "authored_sha256": "cdf22104c13c5ef522eca6b3cdaf6fc28dc7b72e21d5814f53f56d485f3a92a3",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

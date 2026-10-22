@@ -1,0 +1,54 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "components": [
+          "ml-dsa-65",
+          "rsa-3072"
+        ],
+        "hash": "sha512",
+        "name": "test-mldsa65-rsa3072",
+        "oids": [
+          "1.3.6.1.4.1.999979.2.2"
+        ]
+      }
+    ],
+    "blocked": [
+      {
+        "name": "sha1",
+        "oids": [
+          "1.3.14.3.2.26"
+        ]
+      }
+    ]
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-composite-hash-v1",
+  "provenance": {
+    "authored_sha256": "3cce8ff6a0a1f28f32a779921df9dc0e5ebcd977b686eadcea90e59de91fe1c8",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "algorithm_lifecycle": {
+    "events": [
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "rsa",
+          "oids": [
+            "1.2.840.113549.1.1.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "rsassa-pss",
+          "oids": [
+            "1.2.840.113549.1.1.10"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "rsaes-oaep",
+          "oids": [
+            "1.2.840.113549.1.1.7"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "dsa",
+          "oids": [
+            "1.2.840.10040.4.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "dh",
+          "oids": [
+            "1.2.840.10046.2.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ecdsa",
+          "oids": [
+            "1.2.840.10045.2.1"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ecdh",
+          "oids": [
+            "1.3.132.1.12"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ecmqv",
+          "oids": [
+            "1.3.132.1.13"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ed25519",
+          "oids": [
+            "1.3.101.112"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "ed448",
+          "oids": [
+            "1.3.101.113"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "x25519",
+          "oids": [
+            "1.3.101.110"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      },
+      {
+        "action": "prohibit",
+        "algorithm": {
+          "name": "x448",
+          "oids": [
+            "1.3.101.111"
+          ]
+        },
+        "applies_to": "both",
+        "date": "2031-01-01",
+        "reference": "Coordinated Implementation Roadmap, Part 1, version 1.1, section 4.1"
+      }
+    ]
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "min_bits": 3072,
+        "name": "rsa",
+        "oids": [
+          "1.2.840.113549.1.1.1"
+        ]
+      },
+      {
+        "name": "ml-dsa",
+        "oids": [
+          "2.16.840.1.101.3.4.3.18",
+          "2.16.840.1.101.3.4.3.19"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-eu-profile-alternative-key-v1",
+  "provenance": {
+    "authored_sha256": "5065bf86a61900ccdbd84de9a4428584e66233bfa3eb0d91630b580a1cb95539",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": [
+      "eu-pqc-roadmap-high-risk-1.1"
+    ]
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

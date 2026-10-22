@@ -1,0 +1,61 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "max_ttl_schedule": [
+      {
+        "max_ttl_hours": 9552
+      },
+      {
+        "issued_on_or_after": "2026-03-15",
+        "max_ttl_hours": 4800
+      },
+      {
+        "issued_on_or_after": "2027-03-15",
+        "max_ttl_hours": 2400
+      }
+    ],
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-ttl-schedule-v1",
+  "provenance": {
+    "authored_sha256": "79351bbabffc65b0517d39b86ffb49d784b883ea7d34ffa56e02685b7f306a4d",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

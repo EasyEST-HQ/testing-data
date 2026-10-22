@@ -1,0 +1,87 @@
+{
+  "algorithm_lifecycle": {
+    "events": [
+      {
+        "action": "require",
+        "algorithm": {
+          "name": "ml-dsa-65",
+          "oids": [
+            "2.16.840.1.101.3.4.3.18"
+          ],
+          "parameters": {
+            "level": 65
+          }
+        },
+        "applies_to": "new",
+        "date": "2028-01-01",
+        "parameters": {
+          "mode": "alternative"
+        }
+      },
+      {
+        "action": "deprecate",
+        "algorithm": {
+          "name": "ecdsa",
+          "oids": [
+            "1.2.840.10045.2.1"
+          ]
+        },
+        "applies_to": "new",
+        "date": "2035-01-01"
+      }
+    ]
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "name": "ml-dsa",
+        "oids": [
+          "2.16.840.1.101.3.4.3.17",
+          "2.16.840.1.101.3.4.3.18",
+          "2.16.840.1.101.3.4.3.19"
+        ]
+      },
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "reject"
+  },
+  "policy_id": "alternative-key-modes",
+  "provenance": {
+    "authored_sha256": "f9f24afdb4eba7396818a33e83af29e73488195a6101bdccf4bca554a1917b9a",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {
+      "easyest.org/ou": "platform"
+    },
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

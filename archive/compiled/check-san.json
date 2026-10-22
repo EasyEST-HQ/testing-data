@@ -1,0 +1,88 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-san-v1",
+  "provenance": {
+    "authored_sha256": "a2daabb5daeec95e0574feebef279935fa0395f040b60e62ba944d416ce48466",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "max_total": 3,
+    "types": [
+      {
+        "allowed": [
+          "*.example.com",
+          "example.com"
+        ],
+        "blocked": [
+          "admin.example.com"
+        ],
+        "general_name_tag": 2,
+        "label": "dns-name",
+        "max_occurs": 3,
+        "presence": "required",
+        "wildcard": "none"
+      },
+      {
+        "general_name_tag": 7,
+        "label": "ip-address",
+        "max_occurs": 1,
+        "presence": "forbidden",
+        "wildcard": "none"
+      },
+      {
+        "allowed": [
+          "*@example.com"
+        ],
+        "general_name_tag": 1,
+        "label": "rfc822-name",
+        "max_occurs": 1,
+        "presence": "optional",
+        "wildcard": "none"
+      },
+      {
+        "general_name_tag": 6,
+        "label": "uri",
+        "max_occurs": 1,
+        "presence": "forbidden",
+        "wildcard": "none"
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [],
+    "multi_valued_rdn": "reject",
+    "unlisted": "allow"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-common-name-v1",
+  "provenance": {
+    "authored_sha256": "dfd658f5eb650858749a94d17321a3e663083030b7d7b3fef6b49de4fc550f3e",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [
+      {
+        "general_name_tag": 2,
+        "label": "dns-name",
+        "max_occurs": 1,
+        "presence": "optional",
+        "wildcard": "none"
+      }
+    ],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "common-name",
+        "max_length": 64,
+        "max_occurs": 1,
+        "must_match_san": true,
+        "oid": "2.5.4.3",
+        "presence": "optional"
+      }
+    ],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

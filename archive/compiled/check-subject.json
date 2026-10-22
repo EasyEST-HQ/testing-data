@@ -1,0 +1,127 @@
+{
+  "algorithm_lifecycle": {
+    "events": []
+  },
+  "algorithms": {
+    "allowed": [
+      {
+        "curves": [
+          {
+            "name": "P-256",
+            "oid": "1.2.840.10045.3.1.7"
+          }
+        ],
+        "name": "ecdsa",
+        "oids": [
+          "1.2.840.10045.2.1"
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "compiled_version": "1.0",
+  "constraints": {
+    "required_eku": []
+  },
+  "extensions": {
+    "allowed": [],
+    "required": [],
+    "unlisted": "allow"
+  },
+  "policy_id": "check-subject-v1",
+  "provenance": {
+    "authored_sha256": "0a015908df36876375ced461b80e635cea79437722272a37cf778e5f1f5a5ef3",
+    "compiled_at": "2026-01-01T00:00:00Z",
+    "dictionary_version": "v1alpha1",
+    "labels": {},
+    "profiles": []
+  },
+  "san": {
+    "types": [],
+    "unlisted": "reject"
+  },
+  "subject": {
+    "attributes": [
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "common-name",
+        "max_length": 24,
+        "max_occurs": 1,
+        "oid": "2.5.4.3",
+        "presence": "optional"
+      },
+      {
+        "allowed_values": [
+          "IE",
+          "DE"
+        ],
+        "asn1_type": "PrintableString",
+        "case_sensitive": false,
+        "label": "country",
+        "max_length": 2,
+        "max_occurs": 1,
+        "oid": "2.5.4.6",
+        "presence": "required"
+      },
+      {
+        "allowed_values": [
+          "example"
+        ],
+        "asn1_type": "IA5String",
+        "case_sensitive": false,
+        "label": "domain-component",
+        "max_length": 63,
+        "max_occurs": 1,
+        "oid": "0.9.2342.19200300.100.1.25",
+        "presence": "optional"
+      },
+      {
+        "asn1_type": "IA5String",
+        "case_sensitive": false,
+        "label": "email-address",
+        "max_length": 255,
+        "max_occurs": 1,
+        "oid": "1.2.840.113549.1.9.1",
+        "presence": "forbidden"
+      },
+      {
+        "allowed_values": [
+          "Dublin",
+          "Zürich"
+        ],
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "locality",
+        "max_length": 128,
+        "max_occurs": 1,
+        "oid": "2.5.4.7",
+        "presence": "optional"
+      },
+      {
+        "asn1_type": "DirectoryString",
+        "case_sensitive": false,
+        "label": "organization",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.10",
+        "presence": "required",
+        "value_pattern": "^[A-Za-z0-9 .,-]{2,32}$"
+      },
+      {
+        "asn1_type": "DirectoryString",
+        "blocked_values": [
+          "Test"
+        ],
+        "case_sensitive": false,
+        "label": "organizational-unit",
+        "max_length": 64,
+        "max_occurs": 1,
+        "oid": "2.5.4.11",
+        "presence": "optional"
+      }
+    ],
+    "multi_valued_rdn": "reject",
+    "unlisted": "reject"
+  }
+}

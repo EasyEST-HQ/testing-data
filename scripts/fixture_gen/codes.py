@@ -49,7 +49,6 @@ ADDED = (
     "san_entry_undecodable",
     "san_empty",
     "key_size_below_minimum",
-    "algorithm_curve_not_allowed",
     "algorithm_parameters_invalid",
     "alternative_key_invalid",
 )

@@ -2,6 +2,7 @@
 # match easyest-policy so both repositories are checked the same way.
 default_language_version:
   python: python3
+  node: 22.12.0
 
 repos:
   # Python

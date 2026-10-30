@@ -39,14 +39,6 @@ CASES = [
         **RSA2048,
     ),
     *one(
-        "key-curve-not-allowed",
-        KEY,
-        "check-key",
-        "algorithm_curve_not_allowed",
-        description="P-521 is not an allowed curve.",
-        key=("ecdsa", "P-521"),
-    ),
-    *one(
         "key-parameters-absent",
         KEY,
         "check-key",

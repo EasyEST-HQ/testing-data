@@ -4,7 +4,7 @@ Conformance test data for EasyEST policy checks, and the script that generates i
 
 The data is a set of certificate signing requests and certificates, each with the result a
 policy check must give. Any implementation can run the set. The Rust policy core of
-[easyest-policy](https://github.com/EasyEST-Foundation/easyest-policy) is the first consumer.
+[easyest-policy](https://github.com/EasyEST-HQ/easyest-policy) is the first consumer.
 
 ## Using the data
 

@@ -1,0 +1,12 @@
+{
+  "description": "RSASSA-PSS with SHA-1, which is blocked, as hashAlgorithm; MGF1 uses SHA-256.",
+  "input": "csrs/hash-pss-sha1-blocked.pem",
+  "check": "hash.algorithm",
+  "policy": "check-hash-pss",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "hash_blocked"
+    }
+  ]
+}

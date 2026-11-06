@@ -1,0 +1,22 @@
+# Conformance policy that allows RSASSA-PSS and blocks one hash.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-hash-pss-v1
+  annotations:
+    easyest.org/title: "Check: hash, RSASSA-PSS"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that allows RSASSA-PSS and blocks one hash."
+spec:
+  algorithms:
+    allowed:
+      - type: rsa
+        min_bits: 3072
+      - type: rsassa-pss
+    blocked:
+      - type: sha1
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

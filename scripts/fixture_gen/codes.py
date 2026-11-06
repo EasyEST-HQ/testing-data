@@ -51,6 +51,9 @@ ADDED = (
     "key_size_below_minimum",
     "algorithm_parameters_invalid",
     "alternative_key_invalid",
+    "hash_blocked",
+    "hash_parameters_invalid",
+    "mask_generation_unsupported",
 )
 
 CODES = PROPOSED + ADDED

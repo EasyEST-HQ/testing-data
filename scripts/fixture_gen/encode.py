@@ -37,6 +37,7 @@ class Request:
     not_after: str = "2026-03-01T00:00:00Z"
     alt: object = None  # (key, signature algorithm name) of an alternative key
     alt_value: object = None  # raw bytes that replace the alternative key extension values
+    alt_signature_value: object = None  # raw bytes that replace the altSignatureAlgorithm value
 
 
 def string(kind, value):
@@ -107,6 +108,8 @@ def _alt_extensions(req, label):
     )
     if req.alt_value is not None:
         values = (req.alt_value,) * 3
+    if req.alt_signature_value is not None:
+        values = (values[0], req.alt_signature_value, values[2])
     return list(zip(ALT_KEY_OIDS, (False,) * 3, values, strict=True))
 
 

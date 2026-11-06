@@ -1,0 +1,7 @@
+{
+  "description": "RSASSA-PSS with SHA-256 as its hash and its MGF1 hash.",
+  "input": "csrs/hash-pss-sha256-ok.pem",
+  "check": "hash.algorithm",
+  "policy": "check-hash-pss",
+  "result": "pass"
+}

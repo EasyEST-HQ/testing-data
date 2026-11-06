@@ -7,6 +7,8 @@ RSA3072 = {"key": ("rsa", 3072), "sig": "rsa-with-sha256"}
 RSA2048 = {"key": ("rsa", 2048), "sig": "rsa-with-sha256"}
 ED25519 = {"key": ("ed25519",), "sig": "ed25519"}
 MLDSA65 = {"key": ("ml-dsa", 65), "sig": "ml-dsa-65"}
+RSA_PSS_SHA256 = {"key": ("rsa", 3072), "sig": "rsassa-pss-sha256"}
+RSA_PSS_SHA1 = {"key": ("rsa", 3072), "sig": "rsassa-pss-sha1"}
 
 
 def one(name, check, policy, *codes, description, **changes):
@@ -81,7 +83,7 @@ CASES = [
         "hash-blocked",
         HASH,
         "check-hash",
-        "hash_not_allowed",
+        "hash_blocked",
         description="SHA-1 is a blocked hash.",
         sig="ecdsa-with-sha1",
     ),
@@ -93,5 +95,20 @@ CASES = [
         "hash_not_allowed",
         description="SHA-384 is not the allowed hash.",
         sig="ecdsa-with-sha384",
+    ),
+    *one(
+        "hash-pss-sha256-ok",
+        HASH,
+        "check-hash-pss",
+        description="RSASSA-PSS with SHA-256 as its hash and its MGF1 hash.",
+        **RSA_PSS_SHA256,
+    ),
+    *one(
+        "hash-pss-sha1-blocked",
+        HASH,
+        "check-hash-pss",
+        "hash_blocked",
+        description="RSASSA-PSS with SHA-1, which is blocked, as hashAlgorithm; MGF1 uses SHA-256.",
+        **RSA_PSS_SHA1,
     ),
 ]

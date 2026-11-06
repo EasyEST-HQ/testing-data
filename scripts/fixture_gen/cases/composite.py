@@ -86,6 +86,17 @@ CASES = [
         ),
     ),
     cert(
+        "composite-alt-sig-malformed",
+        "check-alternative-key",
+        varied(alt=ALT_MLDSA, alt_signature_value=b"\x05\x00", **RSA, **LATE),
+        "algorithm_prohibited",
+        "alternative_key_invalid",
+        at=LATE_AT,
+        description=(
+            "Malformed altSignatureAlgorithm: a violation, and the rule 4 exemption is lost."
+        ),
+    ),
+    cert(
         "composite-eu-profile-alt-key-ok",
         "check-eu-profile-alternative-key",
         varied(alt=ALT_MLDSA, **RSA, **PROFILE_DATES),

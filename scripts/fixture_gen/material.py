@@ -66,13 +66,35 @@ def _ec(algorithm, curve, label):
     return der.sequence(algorithm, der.bit_string(_point(curve, label)))
 
 
+RSASSA_PSS = "1.2.840.113549.1.1.10"
+MGF1 = "1.2.840.113549.1.1.8"
+HASH_OIDS = {"sha1": "1.3.14.3.2.26", "sha256": "2.16.840.1.101.3.4.2.1"}
+# RSASSA-PSS signatures by name: the hash and the MGF1 hash that the parameters state.
+PSS = {"rsassa-pss-sha256": ("sha256", "sha256"), "rsassa-pss-sha1": ("sha1", "sha256")}
+
+
+def _hash(name):
+    return der.sequence(der.oid(HASH_OIDS[name]), der.null())
+
+
+def _pss_parameters(hash_name, mask_hash_name):
+    return der.sequence(
+        der.context(0, _hash(hash_name)),
+        der.context(1, der.sequence(der.oid(MGF1), _hash(mask_hash_name))),
+        der.context(2, der.integer(32)),
+    )
+
+
 def signature_algorithm(name):
-    """An AlgorithmIdentifier: NULL parameters for RSA PKCS#1 v1.5, none otherwise."""
+    """An AlgorithmIdentifier: NULL parameters for RSA PKCS#1 v1.5, RSASSA-PSS parameters for a
+    PSS name, none otherwise."""
+    if name in PSS:
+        return _algorithm(RSASSA_PSS, _pss_parameters(*PSS[name]))
     return _algorithm(name, der.null() if name.startswith("rsa-with-") else None)
 
 
 def signature_value(name, label):
-    if name.startswith("rsa-with-"):
+    if name.startswith("rsa-with-") or name in PSS:
         return blob(label, 384)
     if name.startswith("ecdsa-with-"):
         return der.sequence(der.integer(int.from_bytes(blob(label + "/r", 32), "big")),

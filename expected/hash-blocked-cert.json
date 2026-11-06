@@ -6,7 +6,7 @@
   "result": "fail",
   "violations": [
     {
-      "code": "hash_not_allowed"
+      "code": "hash_blocked"
     }
   ]
 }

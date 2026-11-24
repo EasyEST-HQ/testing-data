@@ -38,7 +38,7 @@ Package `ghcr.io/easyest-hq/testing-data`:
 
 GitHub release:
 
-- `vX.Y.Z` with `testing-data.tar.gz`, its `.sha256` and its `.sigstore.json` bundle, created by App `testing-data-publisher`, which creates the tag.
+- `vX.Y.Z` with `testing-data.tar.gz`, its `.sha256` and its `.sigstore.json` bundle, created by App `easyest-testing-data-publisher` from a draft, whose publication creates the tag.
 
 Workflows:
 
@@ -47,7 +47,7 @@ Workflows:
 
 Repository settings:
 
-- S1. Tag ruleset on `v*`: no creation, update or deletion; App `testing-data-publisher` is the only bypass.
+- S1. Tag ruleset on every tag, `**`: no creation, update or deletion; App `easyest-testing-data-publisher` is the only bypass.
 - S2. Immutable releases on.
 - S3. `main` ruleset: PR, code-owner review and required CI checks; CODEOWNERS covers `.github/` and `expected/`.
 - S4. No environment, no repository secret, no `pull_request_target` workflow.

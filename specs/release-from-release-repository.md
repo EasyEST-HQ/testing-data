@@ -49,7 +49,7 @@ Repository settings:
 
 - S1. Tag ruleset on every tag, `**`: no creation, update or deletion; App `easyest-testing-data-publisher` is the only bypass.
 - S2. Immutable releases on.
-- S3. `main` ruleset: PR, code-owner review and required CI checks; CODEOWNERS covers `.github/` and `expected/`.
+- S3. `main` ruleset: PR, code-owner review and required CI checks; CODEOWNERS covers `.github/` and `expected/`. Stale approvals dismissed, and approval of the most recent push required, so a force-pushed bot branch needs a fresh review.
 - S4. No environment, no repository secret, no `pull_request_target` workflow.
 - S5. Write for the owner only; agents through team `agents` Read and App `easyest-agents`, pushing `agent/*` branches in place; contributors through forks.
 

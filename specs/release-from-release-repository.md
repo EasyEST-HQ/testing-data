@@ -51,7 +51,7 @@ Repository settings:
 - S2. Immutable releases on.
 - S3. `main` ruleset: PR, code-owner review and required CI checks; CODEOWNERS covers `.github/` and `expected/`.
 - S4. No environment, no repository secret, no `pull_request_target` workflow.
-- S5. Agents and contributors: Read and fork; Write for the owner only.
+- S5. Write for the owner only; agents through team `agents` Read and App `easyest-agents`, pushing `agent/*` branches in place; contributors through forks.
 
 Package settings:
 

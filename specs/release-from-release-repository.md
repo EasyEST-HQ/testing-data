@@ -38,7 +38,7 @@ Package `ghcr.io/easyest-hq/testing-data`:
 
 GitHub release:
 
-- `vX.Y.Z` with `testing-data.tar.gz`, its `.sha256` and its `.sigstore.json` bundle, created by App `easyest-testing-data-publisher` from a draft, whose publication creates the tag.
+- `vX.Y.Z` with `testing-data.tar.gz`, its `.sha256` and its `.sigstore.json` bundle, created in one call by App `easyest-testing-data-publisher`, which creates the tag; there is no draft.
 
 Workflows:
 

@@ -34,3 +34,19 @@ jobs:
       # One pre-commit run covers the generator check, its tests and every lint.
       - name: Run pre-commit over the whole tree
         run: pre-commit run --all-files
+
+  # The one required check (EasyEST-HQ/release C6a, C6b): no job here is ever skipped, so Gate
+  # passes only when Hooks succeeded; failed, cancelled or skipped fails it.
+  gate:
+    name: Gate
+    needs: [hooks]
+    if: ${{ always() }}
+    runs-on: [self-hosted, Linux, ARM64]
+    timeout-minutes: 5
+    container: ghcr.io/easyest-hq/rust-action-image@sha256:6dd7df5ab0ec8716234ad7e551b27add303e9076d4c2ada1d9f97166519d9828  # yamllint disable-line rule:line-length
+    steps:
+      - env:
+          HOOKS: ${{ needs.hooks.result }}
+        run: |
+          echo "hooks: $HOOKS"
+          [ "$HOOKS" = success ] || { echo "::error::Hooks did not succeed ($HOOKS)"; exit 1; }

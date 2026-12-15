@@ -29,7 +29,7 @@ policy check must give. Any implementation can run the set. The Rust policy core
 - A change to the expected results is a change to every consumer, so say so in the pull request.
 - `VERSION` holds `X.Y.Z`; a reviewed PR that changes it approves a release from `EasyEST-HQ/release`.
 - A change to `expected/` raises the minor version at least.
-- A new root entry goes in `LAYER` or `EXCLUDED` of `scripts/package_layout.py`, or CI fails.
+- A new root entry goes in the layer or excluded list of `.github/workflows/ci.yml`, or CI fails.
 
 ## Contents
 

@@ -1,0 +1,3 @@
+# Changes here need review by team hq: workflows, and the expected results every consumer runs.
+/.github/ @EasyEST-HQ/hq
+/expected/ @EasyEST-HQ/hq

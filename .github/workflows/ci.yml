@@ -31,6 +31,20 @@ jobs:
           clean: safe
           persist-credentials: false
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      # VERSION is one X.Y.Z line; every tracked root entry is in the package layer or left out
+      # (specs/release-from-release-repository.md, T2).
+      - name: Check VERSION and the package layer list
+        env:
+          LAYER: certs csrs dictionary examples expected policies names.yaml README.md
+          EXCLUDED: >-
+            scripts tests archive specs pyproject.toml .github .gitignore .markdownlint.yaml
+            .pre-commit-config.yaml .secrets.baseline .yamllint VERSION
+        run: |
+          [[ "$(cat VERSION)" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] ||
+            { echo "::error::VERSION is not X.Y.Z"; exit 1; }
+          # shellcheck disable=SC2086 # the lists split on spaces
+          unknown=$(git ls-files | cut -d/ -f1 | sort -u | grep -vxF -f <(printf '%s\n' $LAYER $EXCLUDED) || true)
+          [ -z "$unknown" ] || { echo "::error::root entries in neither list: $unknown"; exit 1; }
       # One pre-commit run covers the generator check, its tests and every lint.
       - name: Run pre-commit over the whole tree
         run: pre-commit run --all-files

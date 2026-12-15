@@ -27,6 +27,9 @@ policy check must give. Any implementation can run the set. The Rust policy core
 - Run every check: `pre-commit run --all-files`.
 - Open an issue and a pull request in this repository for a change.
 - A change to the expected results is a change to every consumer, so say so in the pull request.
+- `VERSION` holds `X.Y.Z`; a reviewed PR that changes it approves a release from `EasyEST-HQ/release`.
+- A change to `expected/` raises the minor version at least.
+- A new root entry goes in `LAYER` or `EXCLUDED` of `scripts/package_layout.py`, or CI fails.
 
 ## Contents
 
@@ -52,3 +55,4 @@ policy check must give. Any implementation can run the set. The Rust policy core
 | `names.yaml` | Dictionary names the generator turns into OIDs | manual |
 | `scripts/` | The generator `gen_fixtures.py` and its package `fixture_gen/` | manual |
 | `tests/` | Tests of the generator | manual |
+| `VERSION` | Version of the set, `X.Y.Z` | manual |

@@ -35,7 +35,7 @@ jobs:
       # (specs/release-from-release-repository.md, T2).
       - name: Check VERSION and the package layer list
         env:
-          LAYER: certs csrs dictionary examples expected policies names.yaml README.md
+          LAYER: certs csrs dictionary examples expected policies names.yaml README.md LICENSE NOTICE TRADEMARKS.md
           EXCLUDED: >-
             scripts tests archive specs pyproject.toml .github .gitignore .markdownlint.yaml
             .pre-commit-config.yaml .secrets.baseline .yamllint VERSION

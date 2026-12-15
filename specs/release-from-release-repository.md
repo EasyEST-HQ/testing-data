@@ -32,7 +32,7 @@ Package `ghcr.io/easyest-hq/testing-data`:
 - One OCI artifact per version, tagged `vX.Y.Z` and pulled by digest.
 - Artifact type `application/vnd.easyest.testing-data.v1`.
 - One layer, `testing-data.tar.gz`, media type `application/vnd.easyest.testing-data.layer.v1.tar+gzip`.
-- Layer holds `certs/`, `csrs/`, `dictionary/`, `examples/`, `expected/`, `policies/`, `names.yaml`, `README.md` and `LICENSE`, at the pinned commit.
+- Layer holds `certs/`, `csrs/`, `dictionary/`, `examples/`, `expected/`, `policies/`, `names.yaml`, `README.md`, `LICENSE`, `NOTICE` and `TRADEMARKS.md`, at the pinned commit.
 - Layer leaves out `scripts/`, `tests/`, `archive/`, `specs/`, `pyproject.toml` and `.github/`.
 - Signed keyless by `release`, identity `https://github.com/EasyEST-HQ/release/.github/workflows/testing-data.yml@refs/heads/main`.
 

@@ -57,3 +57,11 @@ policy check must give. Any implementation can run the set. The Rust policy core
 | `tests/` | Tests of the generator | manual |
 | `VERSION` | Version of the set, `X.Y.Z` | manual |
 | `LICENSE` | Apache License 2.0, the licence of the set | manual |
+| `NOTICE` | Copyright and trademark statements | manual |
+| `TRADEMARKS.md` | How to refer to the EasyEST marks | manual |
+
+## Licence
+
+- The set is licensed under the Apache License, Version 2.0 (`Apache-2.0`), in [LICENSE](LICENSE).
+- Copyright and trademark statements are in [NOTICE](NOTICE).
+- EasyEST is a trademark of 8OMATICS LIMITED, and [TRADEMARKS.md](TRADEMARKS.md) states how to refer to it.

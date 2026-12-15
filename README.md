@@ -56,3 +56,4 @@ policy check must give. Any implementation can run the set. The Rust policy core
 | `scripts/` | The generator `gen_fixtures.py` and its package `fixture_gen/` | manual |
 | `tests/` | Tests of the generator | manual |
 | `VERSION` | Version of the set, `X.Y.Z` | manual |
+| `LICENSE` | Apache License 2.0, the licence of the set | manual |

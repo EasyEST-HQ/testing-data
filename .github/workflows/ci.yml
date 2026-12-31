@@ -22,7 +22,7 @@ defaults:
 jobs:
   hooks:
     name: Hooks
-    runs-on: [self-hosted, Linux, ARM64]
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     container: ghcr.io/easyest-hq/rust-action-image@sha256:6dd7df5ab0ec8716234ad7e551b27add303e9076d4c2ada1d9f97166519d9828  # yamllint disable-line rule:line-length
     steps:
@@ -55,7 +55,7 @@ jobs:
     name: Gate
     needs: [hooks]
     if: ${{ always() }}
-    runs-on: [self-hosted, Linux, ARM64]
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     container: ghcr.io/easyest-hq/rust-action-image@sha256:6dd7df5ab0ec8716234ad7e551b27add303e9076d4c2ada1d9f97166519d9828  # yamllint disable-line rule:line-length
     steps:

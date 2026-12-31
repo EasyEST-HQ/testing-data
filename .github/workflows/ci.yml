@@ -24,7 +24,7 @@ jobs:
     name: Hooks
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    container: ghcr.io/easyest-hq/rust-action-image@sha256:6dd7df5ab0ec8716234ad7e551b27add303e9076d4c2ada1d9f97166519d9828  # yamllint disable-line rule:line-length
+    container: ghcr.io/easyest-hq/rust-action-image@sha256:d7e4cb57e92c0ae923184c90509cf3525cf1a43b6cc6a7657c6b1c2a2bfcf34f  # yamllint disable-line rule:line-length
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -57,7 +57,7 @@ jobs:
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    container: ghcr.io/easyest-hq/rust-action-image@sha256:6dd7df5ab0ec8716234ad7e551b27add303e9076d4c2ada1d9f97166519d9828  # yamllint disable-line rule:line-length
+    container: ghcr.io/easyest-hq/rust-action-image@sha256:d7e4cb57e92c0ae923184c90509cf3525cf1a43b6cc6a7657c6b1c2a2bfcf34f  # yamllint disable-line rule:line-length
     steps:
       - env:
           HOOKS: ${{ needs.hooks.result }}

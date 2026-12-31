@@ -1,0 +1,19 @@
+# Conformance policy that names two ML-KEM parameter sets.
+apiVersion: policy.easyest.org/v1alpha1
+kind: Policy
+metadata:
+  name: check-ml-kem-v1
+  annotations:
+    easyest.org/title: "Check: ML-KEM"
+    easyest.org/author: "test"
+    easyest.org/description: "Conformance policy that names two ML-KEM parameter sets."
+spec:
+  algorithms:
+    allowed:
+      - type: ml-kem-768
+      - type: ml-kem-1024
+  subject:
+    unlisted_attributes: allow
+  constraints:
+    extensions:
+      unlisted: allow

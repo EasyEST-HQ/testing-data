@@ -40,6 +40,8 @@ policy check must give. Any implementation can run the set. The Rust policy core
 - Every case has a `result` of `pass`, `fail` or `input_error`, and sorted violation codes.
 - Result codes are provisional until the policy core settles its catalogue.
 - Scope: checks, composite and alternative-key table, hostile inputs and PEM boundary.
+- Post-quantum keys: ML-DSA, SLH-DSA and ML-KEM, with the OIDs and sizes of RFC 9881, RFC 9909 and RFC 9935.
+- ML-KEM is in certificates only: its key cannot sign a CSR.
 
 ## Layout
 
@@ -50,7 +52,7 @@ policy check must give. Any implementation can run the set. The Rust policy core
 | `csrs/` | CSR inputs, DER and PEM | generator |
 | `certs/` | Certificate inputs, DER and PEM | generator |
 | `expected/` | One JSON file per case: the input, the check, the policy and the result | generator |
-| `policies/` | The 26 `check-*` policies the cases name | manual |
+| `policies/` | The 29 `check-*` policies the cases name | manual |
 | `dictionary/composites.yaml` | Test composite algorithms in the placeholder arc | manual |
 | `names.yaml` | Dictionary names the generator turns into OIDs | manual |
 | `scripts/` | The generator `gen_fixtures.py` and its package `fixture_gen/` | manual |

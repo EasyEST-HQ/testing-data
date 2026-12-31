@@ -1,0 +1,7 @@
+{
+  "description": "SLH-DSA-SHA2-256s is allowed.",
+  "input": "csrs/key-slh-dsa-sha2-256s-ok.pem",
+  "check": "key.algorithm",
+  "policy": "check-slh-dsa",
+  "result": "pass"
+}

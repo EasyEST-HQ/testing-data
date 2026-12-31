@@ -1,0 +1,7 @@
+{
+  "description": "CNSA 2.0 profile: ML-DSA-87 has the Level V parameters it asks for.",
+  "input": "csrs/key-ml-dsa-87-cnsa2-ok.pem",
+  "check": "key.algorithm",
+  "policy": "check-cnsa2-profile-plain",
+  "result": "pass"
+}

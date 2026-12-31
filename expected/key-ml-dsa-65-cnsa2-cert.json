@@ -1,0 +1,12 @@
+{
+  "description": "CNSA 2.0 profile: ML-DSA-65 is level 3, below Level V.",
+  "input": "certs/key-ml-dsa-65-cnsa2-cert.pem",
+  "check": "key.algorithm",
+  "policy": "check-cnsa2-profile-plain",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_not_allowed"
+    }
+  ]
+}

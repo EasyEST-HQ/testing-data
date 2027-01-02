@@ -1,0 +1,7 @@
+{
+  "description": "ML-KEM-768 is allowed.",
+  "input": "certs/key-ml-kem-768-cert-ok.pem",
+  "check": "key.algorithm",
+  "policy": "check-ml-kem",
+  "result": "pass"
+}

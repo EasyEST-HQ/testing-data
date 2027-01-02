@@ -1,0 +1,7 @@
+{
+  "description": "SLH-DSA-SHA2-256s is allowed.",
+  "input": "certs/key-slh-dsa-sha2-256s-cert-ok.pem",
+  "check": "key.algorithm",
+  "policy": "check-slh-dsa",
+  "result": "pass"
+}

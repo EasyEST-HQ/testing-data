@@ -1,0 +1,12 @@
+{
+  "description": "SLH-DSA-SHA2-128f is not among the allowed parameter sets.",
+  "input": "csrs/key-slh-dsa-sha2-128f.pem",
+  "check": "key.algorithm",
+  "policy": "check-slh-dsa",
+  "result": "fail",
+  "violations": [
+    {
+      "code": "algorithm_not_allowed"
+    }
+  ]
+}

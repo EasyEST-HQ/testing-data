@@ -17,8 +17,29 @@ CURVE_OIDS = {
     "P-521": "1.3.132.0.35",
 }
 POINT_BYTES = {"P-192": 24, "P-224": 28, "P-256": 32, "P-384": 48, "P-521": 66}
-ML_DSA_KEY = {44: 1312, 65: 1952, 87: 2592}
-ML_DSA_SIGNATURE = {44: 2420, 65: 3309, 87: 4627}
+# Sizes in bytes: RFC 9881 appendix B, RFC 9909 appendix B, RFC 9935 appendix B.
+POST_QUANTUM_KEY = {
+    "ml-dsa-44": 1312,
+    "ml-dsa-65": 1952,
+    "ml-dsa-87": 2592,
+    "ml-kem-512": 800,
+    "ml-kem-768": 1184,
+    "ml-kem-1024": 1568,
+    "slh-dsa-sha2-128s": 32,
+    "slh-dsa-sha2-128f": 32,
+    "slh-dsa-sha2-192s": 48,
+    "slh-dsa-sha2-256s": 64,
+}
+POST_QUANTUM_SIGNATURE = {
+    "ml-dsa-44": 2420,
+    "ml-dsa-65": 3309,
+    "ml-dsa-87": 4627,
+    "slh-dsa-sha2-128s": 7856,
+    "slh-dsa-sha2-128f": 17088,
+    "slh-dsa-sha2-192s": 16224,
+    "slh-dsa-sha2-256s": 29792,
+}
+ML_KEM_Q = 3329
 OPAQUE_KEY_BYTES = 1200
 
 
@@ -28,6 +49,17 @@ def blob(label, size):
         out += hashlib.sha256(f"{label}/{counter}".encode()).digest()
         counter += 1
     return out[:size]
+
+
+def ml_kem_key(level, label):
+    """An ML-KEM public key: pairs of coefficients below q in three bytes, then a 32-byte seed."""
+    pairs = (POST_QUANTUM_KEY[f"ml-kem-{level}"] - 32) // 3
+    raw, out = blob(label, 4 * pairs), b""
+    for i in range(0, len(raw), 4):
+        first = int.from_bytes(raw[i : i + 2], "big") % ML_KEM_Q
+        second = int.from_bytes(raw[i + 2 : i + 4], "big") % ML_KEM_Q
+        out += (first | second << 12).to_bytes(3, "little")
+    return out + blob(label + "/seed", 32)
 
 
 def _rsa(bits, label):
@@ -45,7 +77,8 @@ def _algorithm(oid, params=None):
 
 def spki(key, label):
     """A SubjectPublicKeyInfo for a key spec: ("rsa", bits), ("ecdsa", curve), ("ed25519",),
-    ("ml-dsa", level), ("oid", dotted) for an opaque key, or a damaged ECDSA form."""
+    ("ml-dsa", level), ("ml-kem", level), ("slh-dsa", parameter set), ("oid", dotted) for an
+    opaque key, or a damaged ECDSA form."""
     kind = key[0]
     if kind == "rsa":
         return der.sequence(_algorithm("rsa", der.null()), der.bit_string(_rsa(key[1], label)))
@@ -56,9 +89,11 @@ def spki(key, label):
         return _ec(_algorithm("ecdsa", params), "P-256", label)
     if kind == "ed25519":
         return der.sequence(_algorithm("ed25519"), der.bit_string(blob(label, 32)))
-    if kind == "ml-dsa":
-        data = blob(label, ML_DSA_KEY[key[1]])
-        return der.sequence(_algorithm(f"ml-dsa-{key[1]}"), der.bit_string(data))
+    if kind in ("ml-dsa", "ml-kem", "slh-dsa"):
+        name = f"{kind}-{key[1]}"
+        ml_kem = kind == "ml-kem"
+        data = ml_kem_key(key[1], label) if ml_kem else blob(label, POST_QUANTUM_KEY[name])
+        return der.sequence(_algorithm(name), der.bit_string(data))
     return der.sequence(_algorithm(key[1]), der.bit_string(blob(label, OPAQUE_KEY_BYTES)))
 
 
@@ -99,6 +134,6 @@ def signature_value(name, label):
     if name.startswith("ecdsa-with-"):
         return der.sequence(der.integer(int.from_bytes(blob(label + "/r", 32), "big")),
                             der.integer(int.from_bytes(blob(label + "/s", 32), "big")))  # fmt: skip
-    if name.startswith("ml-dsa-"):
-        return blob(label, ML_DSA_SIGNATURE[int(name.rsplit("-", 1)[1])])
+    if name in POST_QUANTUM_SIGNATURE:
+        return blob(label, POST_QUANTUM_SIGNATURE[name])
     return blob(label, 64)
